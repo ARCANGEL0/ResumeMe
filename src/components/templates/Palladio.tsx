@@ -22,7 +22,7 @@ export default function Palladio({ data, layoutEditor }: Props) {
 
   return (
     <div style={{ minHeight: '297mm', padding: '38px 47px 44px', background: '#fff', color: '#20201f', fontFamily: 'Arial, sans-serif', fontSize: '10.6px', lineHeight: 1.68 }}>
-      <header style={{ display: 'grid', gridTemplateColumns: '116px minmax(0, 1fr)', gap: '24px', alignItems: 'center', padding: '0 0 20px', borderBottom: '1px solid #999' }}>
+      <header style={{ display: 'grid', gridTemplateColumns: personalInfo.photo ? '116px minmax(0, 1fr)' : 'minmax(0, 1fr)', gap: '24px', alignItems: 'center', padding: '0 0 20px', borderBottom: '1px solid #999' }}>
         {personalInfo.photo && <PhotoFrame photo={personalInfo.photo} size={102} radius="0" border="1px solid #777" />}
         <div style={{ minWidth: 0 }}>
           <h1 style={{ margin: 0, color: '#171717', fontFamily: 'Georgia, serif', fontSize: '37px', fontWeight: 400, lineHeight: 1.05, letterSpacing: '-0.035em', overflowWrap: 'anywhere' }}>{displayName}</h1>
