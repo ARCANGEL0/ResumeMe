@@ -74,3 +74,23 @@ export async function saveResumeModel(model: ResumeModel): Promise<void> {
      reject(transaction.error ?? new Error('Saving this resume model was cancelled.'));
 }; });
 }
+
+export async function deleteResumeModel(id: string): Promise<void> {
+  const db = await openModelsDb();
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction(modelsStore, 'readwrite');
+    transaction.objectStore(modelsStore).delete(id);
+    transaction.oncomplete = () => {
+      db.close();
+      resolve();
+    };
+    transaction.onerror = () => {
+      db.close();
+      reject(transaction.error ?? new Error('Could not delete this resume model.'));
+    };
+    transaction.onabort = () => {
+      db.close();
+      reject(transaction.error ?? new Error('Deleting this resume model was cancelled.'));
+    };
+  });
+}

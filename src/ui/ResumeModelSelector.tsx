@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { t } from '../i18n';
 import { useCVStore } from '../store/cvStore';
 import type { CVData, TemplateId, TemplateLayoutState } from '../types/cv';
-import { getResumeModels, saveResumeModel, type ResumeModel } from '../utils/resumeModels';
+import { deleteResumeModel, getResumeModels, saveResumeModel, type ResumeModel } from '../utils/resumeModels';
 import { useShallow } from 'zustand/react/shallow';
 
 export default function ResumeModelSelector() {
@@ -91,6 +91,40 @@ export default function ResumeModelSelector() {
     }
   };
 
+  const getCurrentModelData = (id: string, name: string, savedAt = Date.now()): ResumeModel => ({
+    id,
+    name,
+    savedAt,
+    data: {
+      personalInfo,
+      sections,
+      selectedTemplate,
+      showEuropassBranding,
+    },
+    templateLayouts,
+  });
+
+  const handleOverwrite = async (model: ResumeModel) => {
+    const updatedModel = getCurrentModelData(model.id, model.name);
+    try {
+      await saveResumeModel(updatedModel);
+      setListaModelos((current) => [updatedModel, ...current.filter((item) => item.id !== model.id)].sort((a, b) => b.savedAt - a.savedAt));
+      setStorageError(false);
+    } catch {
+      setStorageError(true);
+    }
+  };
+
+  const handleDelete = async (model: ResumeModel) => {
+    try {
+      await deleteResumeModel(model.id);
+      setListaModelos((current) => current.filter((item) => item.id !== model.id));
+      setStorageError(false);
+    } catch {
+      setStorageError(true);
+    }
+  };
+
   // Load a fresh copy so edits do not change the saved model.
   const handleLoad = (mdl: ResumeModel) => {
     loadDocument(mdl.data);
@@ -140,16 +174,35 @@ export default function ResumeModelSelector() {
             <p className="resume-model-picker__empty" role="status">{t(language, 'modelsUnavailable')}</p>
           ) : listaModelos.length ? (
             listaModelos.map((mdl) => (
-              <button
+              <div
                 key={mdl.id}
-                type="button"
                 className="resume-model-picker__model"
-                role="menuitem"
-                onClick={() => handleLoad(mdl)}
               >
-                <ModelIcon />
-                <span>{mdl.name}</span>
-              </button>
+                <button type="button" className="resume-model-picker__load" role="menuitem" onClick={() => handleLoad(mdl)}>
+                  <ModelIcon />
+                  <span>{mdl.name}</span>
+                </button>
+                <div className="resume-model-picker__actions">
+                  <button
+                    type="button"
+                    className="resume-model-picker__action"
+                    onClick={() => handleOverwrite(mdl)}
+                    aria-label={t(language, 'overwriteModel')}
+                    title={t(language, 'overwriteModel')}
+                  >
+                    <SaveIcon />
+                  </button>
+                  <button
+                    type="button"
+                    className="resume-model-picker__action resume-model-picker__action--danger"
+                    onClick={() => handleDelete(mdl)}
+                    aria-label={t(language, 'deleteModel')}
+                    title={t(language, 'deleteModel')}
+                  >
+                    <TrashIcon />
+                  </button>
+                </div>
+              </div>
             ))
           ) : (
             <p className="resume-model-picker__empty" role="none">{t(language, 'noSavedModels')}</p>
@@ -204,6 +257,22 @@ function ModelIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M4 5.5h16v13H4zM8 9h8M8 12h8M8 15h5" />
+    </svg>
+  );
+}
+
+function SaveIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5 4h12l2 2v14H5zM8 4v5h8V4M8 20v-6h8v6" />
+    </svg>
+  );
+}
+
+function TrashIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 7h16M9 7V4h6v3m-9 0 1 13h8l1-13M10 11v5m4-5v5" />
     </svg>
   );
 }
