@@ -35,6 +35,9 @@ export interface PersonalInfo {
   nationality?: string;
   gender?: string;
   summary: string;
+  contactTitle?: string;
+  socialTitle?: string;
+  summaryTitle?: string;
   photo?: string;
   dateOfBirth?: string;
   socials: SocialLink[];

@@ -421,7 +421,7 @@ export function getTranslation(language: UILanguage): TranslationSet {
 // Get a label
 export function t(language: UILanguage, key: string): string {
   const translation = getTranslation(language);
-  return translation.labels[key] || key;
+  return translation.labels[key] || getTranslation(DEFAULT_LANGUAGE).labels[key] || key;
 }
 
 // Get section title

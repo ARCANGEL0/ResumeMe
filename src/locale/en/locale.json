@@ -16,6 +16,7 @@
     "resumeSections": "Resume Sections",
     "addSections": "Add Sections",
     "contactDetails": "Contact Details",
+    "sectionName": "Section name",
     "contactDescription": "Core contact details and optional social links for your resume header.",
     "fullName": "Full Name",
     "fullNamePlaceholder": "Full Name",
@@ -49,6 +50,7 @@
     "addEntry": "+ Add entry",
     "contact": "Contact",
     "profile": "Profile",
+    "aboutMe": "About me",
     "selected": "Selected",
     "language": "Language",
     "remove": "Remove",
@@ -107,7 +109,9 @@
     "modelSave": "Save",
     "modelCancel": "Cancel",
     "noSavedModels": "No saved models yet",
-    "modelsUnavailable": "Saved models are unavailable in this browser"
+    "modelsUnavailable": "Saved models are unavailable in this browser",
+    "overwriteModel": "Save current version",
+    "deleteModel": "Delete saved template"
   },
   "sectionTitles": {
     "education": "Education",

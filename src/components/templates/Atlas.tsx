@@ -4,7 +4,7 @@ import { useCVStore } from '../../store/cvStore';
 import type { CVData } from '../../types/cv';
 import { TEMPLATE_THEMES } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
-import { getContactItems } from './templateUtils';
+import { getContactItems, getSummaryTitle } from './templateUtils';
 import { ContactPanel, PhotoFrame, SectionPanels, SummaryBlock, type TemplateLayoutEditor } from './templateComponents';
 
 interface Props { data: CVData; layoutEditor?: TemplateLayoutEditor }
@@ -31,7 +31,7 @@ export default function Atlas({ data, layoutEditor }: Props) {
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '17px', minWidth: 0, padding: '20px 22px', border: '1px solid #222', background: '#e8e8e8' }}>
           {personalInfo.photo && <PhotoFrame photo={personalInfo.photo} size={59} radius="0" border="1px solid #aaa" />}
-          {summary && <div style={{ minWidth: 0, color: '#4d4d4d' }}><div style={{ marginBottom: '6px', color: '#777', fontSize: '8px', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase' }}>{t(language, 'profile')}</div><SummaryBlock summary={summary} theme={theme} /></div>}
+          {summary && <div style={{ minWidth: 0, color: '#4d4d4d' }}><div style={{ marginBottom: '6px', color: '#777', fontSize: '8px', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase' }}>{getSummaryTitle(personalInfo, language)}</div><SummaryBlock summary={summary} theme={theme} /></div>}
         </div>
       </header>
       <main style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.55fr) minmax(220px, 0.75fr)', gap: '9px' }}>

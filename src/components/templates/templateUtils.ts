@@ -23,6 +23,18 @@ export function getResumeRole(personalInfo: PersonalInfo): string {
   return personalInfo.role?.trim() ?? '';
 }
 
+export function getContactTitle(personalInfo: PersonalInfo, language: UILanguage): string {
+  return personalInfo.contactTitle?.trim() || t(language, 'contactDetails');
+}
+
+export function getSocialTitle(personalInfo: PersonalInfo, language: UILanguage): string {
+  return personalInfo.socialTitle?.trim() || t(language, 'socialLinks');
+}
+
+export function getSummaryTitle(personalInfo: PersonalInfo, language: UILanguage): string {
+  return personalInfo.summaryTitle?.trim() || t(language, 'aboutMe');
+}
+
 const CORE_ICONS = {
   email: 'email',
   phone: 'phone',

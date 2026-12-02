@@ -4,7 +4,7 @@ import { useCVStore } from '../../store/cvStore';
 import type { CVData } from '../../types/cv';
 import { TEMPLATE_THEMES } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
-import { getContactItems } from './templateUtils';
+import { getContactItems, getSummaryTitle } from './templateUtils';
 import { ContactPanel, PhotoFrame, SectionColumn, SummaryBlock, type TemplateLayoutEditor } from './templateComponents';
 
 interface Props { data: CVData; layoutEditor?: TemplateLayoutEditor }
@@ -33,7 +33,7 @@ export default function Creative({ data, layoutEditor }: Props) {
         <h1 style={{ margin: 0, color: theme.sidebarText, fontFamily: "'Georgia', serif", fontSize: '29px', fontWeight: 500, lineHeight: 1.06, letterSpacing: '-0.025em', overflowWrap: 'anywhere' }}>{displayName}</h1>
         {contactItems.length > 0 && <div style={{ marginTop: '22px', paddingTop: '17px', borderTop: '1px solid rgba(255,255,255,0.22)' }}><ContactPanel contactItems={contactItems} theme={theme} contactStyle="stack" onDark /></div>}
         {summary && <section style={{ marginTop: '24px', paddingTop: '19px', borderTop: '1px solid rgba(255,255,255,0.22)' }}>
-          <div style={{ marginBottom: '9px', color: 'rgba(255,255,255,0.68)', fontSize: '8px', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase' }}>{t(language, 'profile')}</div>
+          <div style={{ marginBottom: '9px', color: 'rgba(255,255,255,0.68)', fontSize: '8px', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase' }}>{getSummaryTitle(personalInfo, language)}</div>
           <SummaryBlock summary={summary} theme={theme} onDark />
         </section>}
         <div style={{ marginTop: '25px' }}>

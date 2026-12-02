@@ -34,7 +34,11 @@ export default function PersonalInfoEditor() {
   return (
     <div className="editor-card">
       <div className="editor-card__intro">
-        <div className="editor-card__title">{t(language, 'contactDetails')}</div>
+        <FieldEditor
+          label={t(language, 'sectionName')}
+          value={personalInfo.contactTitle || t(language, 'contactDetails')}
+          onChange={(value) => updatePersonalInfo('contactTitle', value)}
+        />
         <p className="editor-card__description">
           {t(language, 'contactDescription')}
         </p>
@@ -91,6 +95,12 @@ export default function PersonalInfoEditor() {
           removeLabel={t(language, 'removePhoto')}
         />
         <FieldEditor
+          label={t(language, 'sectionName')}
+          value={personalInfo.summaryTitle || t(language, 'aboutMe')}
+          onChange={(value) => updatePersonalInfo('summaryTitle', value)}
+          className="editor-field--full"
+        />
+        <FieldEditor
           label={t(language, 'professionalSummary')}
           value={personalInfo.summary}
           onChange={(value) => updatePersonalInfo('summary', value)}
@@ -108,7 +118,11 @@ export default function PersonalInfoEditor() {
 
       <div className="editor-socials">
         <div className="editor-socials__header">
-          <div className="editor-card__title">{t(language, 'socialLinks')}</div>
+          <FieldEditor
+            label={t(language, 'sectionName')}
+            value={personalInfo.socialTitle || t(language, 'socialLinks')}
+            onChange={(value) => updatePersonalInfo('socialTitle', value)}
+          />
           <p className="editor-card__description">
             {t(language, 'socialLinksDescription')}
           </p>

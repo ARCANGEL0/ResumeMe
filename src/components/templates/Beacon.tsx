@@ -4,7 +4,7 @@ import { useCVStore } from '../../store/cvStore';
 import type { CVData } from '../../types/cv';
 import { TEMPLATE_THEMES } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
-import { getContactItems } from './templateUtils';
+import { getContactItems, getSummaryTitle } from './templateUtils';
 import {
   HeaderBlock,
   SectionColumn,
@@ -55,7 +55,7 @@ export default function Beacon({ data, layoutEditor }: Props) {
         <div style={{ marginTop: '18px', paddingTop: '18px', borderTop: `1px solid ${theme.line}` }}>
           {summary && (
             <div style={{ marginBottom: '24px' }}>
-              <SectionEyebrow title={t(language, 'profile')} theme={theme} />
+              <SectionEyebrow title={getSummaryTitle(personalInfo, language)} theme={theme} />
               <SummaryBlock summary={summary} theme={theme} />
             </div>
           )}

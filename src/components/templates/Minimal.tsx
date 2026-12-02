@@ -4,7 +4,7 @@ import { useCVStore } from '../../store/cvStore';
 import type { CVData, CVEntry, CVSection } from '../../types/cv';
 import { TEMPLATE_THEMES, type TemplateTheme } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
-import { getContactItems, getEntryDate, getEntryDetailLines, getEntrySubtitle, getEntryTitle, getResumeRole } from './templateUtils';
+import { getContactItems, getEntryDate, getEntryDetailLines, getEntrySubtitle, getEntryTitle, getResumeRole, getSummaryTitle } from './templateUtils';
 import { ContactPanel, CustomSectionRegion, SectionBlockBody, SectionColumn, SectionHeading, type TemplateLayoutEditor } from './templateComponents';
 
 interface Props {
@@ -161,7 +161,7 @@ export default function Minimal({ data, layoutEditor }: Props) {
 
         {personalInfo.summary.trim() && (
           <section style={{ marginTop: '25px', marginBottom: '23px', paddingBottom: '18px', borderBottom: `1px solid ${THEME.line}` }}>
-            <h2 style={sectionTitleStyle}>{t(language, 'profile')}</h2>
+            <h2 style={sectionTitleStyle}>{getSummaryTitle(personalInfo, language)}</h2>
             <p style={{ margin: '12px 0 0', color: THEME.text, fontSize: '10.5px', lineHeight: 1.72 }}>{personalInfo.summary.trim()}</p>
           </section>
         )}

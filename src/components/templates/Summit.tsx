@@ -4,7 +4,7 @@ import { useCVStore } from '../../store/cvStore';
 import type { CVData, CVEntry, CVSection } from '../../types/cv';
 import { TEMPLATE_THEMES } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
-import { getContactItems, getEntryDate, getEntryDetailLines, getEntrySubtitle, getEntryTitle, getResumeRole } from './templateUtils';
+import { getContactItems, getEntryDate, getEntryDetailLines, getEntrySubtitle, getEntryTitle, getResumeRole, getSummaryTitle } from './templateUtils';
 import { CustomSectionRegion, LinkedText, ResumeUrl, SummaryBlock, type TemplateLayoutEditor } from './templateComponents';
 
 export default function Summit({ data, layoutEditor }: { data: CVData; layoutEditor?: TemplateLayoutEditor }) {
@@ -52,7 +52,7 @@ export default function Summit({ data, layoutEditor }: { data: CVData; layoutEdi
       )}
 
       {summary && (
-        <ApexRow label={language === 'en' ? 'About me' : t(language, 'profile')} style={{ marginTop: 23 }}>
+        <ApexRow label={getSummaryTitle(personalInfo, language)} style={{ marginTop: 23 }}>
           <SummaryBlock summary={summary} theme={theme} />
         </ApexRow>
       )}
