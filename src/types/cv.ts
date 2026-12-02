@@ -15,6 +15,7 @@ export const SOCIAL_PLATFORM_OPTIONS = [
   { id: 'behance', label: 'behance' },
   { id: 'stackoverflow', label: 'stackoverflow' },
   { id: 'youtube', label: 'youtube' },
+  { id: 'telegram', label: 'telegram' },
   { id: 'discord', label: 'discord' },
 ] as const;
 

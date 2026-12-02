@@ -175,6 +175,13 @@ export default function ContactIcon({ name, ...props }: ContactIconProps) {
         </svg>
       );
 
+    case 'telegram':
+      return (
+        <svg {...baseProps} fill="currentColor">
+          <path d="M21.5 4.4 18.3 19.5c-.24 1.07-.88 1.34-1.79.84l-4.93-3.63-2.38 2.29c-.26.26-.48.48-.98.48l.35-5.02 9.14-8.26c.4-.35-.09-.55-.62-.2L5.79 12.9.93 11.38c-1.06-.33-1.08-1.06.22-1.57L20.16 2.6c.88-.33 1.65.2 1.34 1.8Z" />
+        </svg>
+      );
+
     case 'discord':
       return (
         <svg {...baseProps} fill="currentColor" stroke="none">

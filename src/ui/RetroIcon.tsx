@@ -96,6 +96,7 @@ const XP_CONTACT: Record<string, string> = {
   facebook: xpUser,
   x: xpUser,
   discord: xpUser,
+  telegram: xpUser,
   hackthebox: xpKey,
   custom: xpInternet,
 };
@@ -117,6 +118,7 @@ const W95_CONTACT: Record<string, string> = {
   facebook: w95Address,
   x: w95Address,
   discord: w95Address,
+  telegram: w95Address,
   hackthebox: w95Key,
   custom: w95Globe,
 };
