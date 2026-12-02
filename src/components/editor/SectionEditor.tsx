@@ -307,8 +307,8 @@ const SectionEditor = function SectionEditor({ section, index, totalSections }: 
   }, []);
 
   const handleTitleChange = useCallback(
-    (value: string) => {
-      renameSection(section.id, value);
+    (event: React.ChangeEvent<HTMLInputElement>) => {
+      renameSection(section.id, event.target.value);
     },
     [renameSection, section.id]
   );
@@ -357,7 +357,7 @@ const SectionEditor = function SectionEditor({ section, index, totalSections }: 
             {isEditingTitle ? (
               <input
                 value={section.title}
-                onChange={(event) => handleTitleChange(event.target.value)}
+                onChange={handleTitleChange}
                 onBlur={handleTitleBlur}
                 onKeyDown={handleTitleKeyDown}
                 autoFocus
@@ -410,14 +410,6 @@ const SectionEditor = function SectionEditor({ section, index, totalSections }: 
       </div>
 
       <div className={`editor-collapsible ${isCollapsed ? 'is-collapsed' : 'is-open'}`}>
-        <FieldEditor
-          label={t(language, 'sectionName')}
-          value={section.title}
-          onChange={handleTitleChange}
-          placeholder={t(language, 'sectionName')}
-          className="editor-field--full"
-        />
-
         <div className="entry-list">
           {section.entries.map((entry, entryIndex) => (
             <EntryCard

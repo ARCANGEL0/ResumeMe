@@ -112,6 +112,7 @@
     "noSavedModels": "No saved models yet",
     "modelsUnavailable": "Saved models are unavailable in this browser",
     "overwriteModel": "Save current version",
+    "overwriteSuccess": "Template updated successfully",
     "deleteModel": "Delete saved template"
   },
   "sectionTitles": {

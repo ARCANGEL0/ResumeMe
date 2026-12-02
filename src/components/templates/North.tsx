@@ -4,7 +4,7 @@ import type { CVData } from '../../types/cv';
 import ContactIcon from '../../ui/ContactIcon';
 import { TEMPLATE_THEMES } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
-import { getContactItems, getResumeRole } from './templateUtils';
+import { getContactItems, getContactTitle, getResumeRole, getSocialTitle, getSummaryTitle } from './templateUtils';
 import { LinkedText, PhotoFrame, SectionColumn, SummaryBlock, type TemplateLayoutEditor } from './templateComponents';
 
 export default function North({ data, layoutEditor }: { data: CVData; layoutEditor?: TemplateLayoutEditor }) {
@@ -40,13 +40,13 @@ export default function North({ data, layoutEditor }: { data: CVData; layoutEdit
 
       <div style={{ display: 'grid', gridTemplateColumns: '160px minmax(0,1fr)', gap: 27, marginTop: 22 }}>
         <aside style={{ paddingRight: 17, borderRight: '1px solid #444' }}>
-          <h2 style={sideHeading}>{t(language, 'contact')}</h2>
+          <h2 style={sideHeading}>{getContactTitle(personalInfo, language)}</h2>
           {core.map(contactRow)}
-          {socials.length > 0 && <section style={{ marginTop: 25 }}><h2 style={sideHeading}>Links</h2>{socials.map(contactRow)}</section>}
+          {socials.length > 0 && <section style={{ marginTop: 25 }}><h2 style={sideHeading}>{getSocialTitle(personalInfo, language)}</h2>{socials.map(contactRow)}</section>}
           <section style={{ marginTop: 25 }}><SectionColumn sections={sideSections} theme={theme} regionKey="sidebar" layoutEditor={layoutEditor} gap="23px" /></section>
         </aside>
         <main style={{ minWidth: 0 }}>
-          {summary && <section style={{ marginBottom: 22, paddingBottom: 16, borderBottom: '1px solid #555' }}><h2 style={mainHeading}>About Me</h2><SummaryBlock summary={summary} theme={theme} /></section>}
+          {summary && <section style={{ marginBottom: 22, paddingBottom: 16, borderBottom: '1px solid #555' }}><h2 style={mainHeading}>{getSummaryTitle(personalInfo, language)}</h2><SummaryBlock summary={summary} theme={theme} /></section>}
           <SectionColumn sections={mainSections} theme={theme} regionKey="main" layoutEditor={layoutEditor} gap="23px" />
         </main>
       </div>

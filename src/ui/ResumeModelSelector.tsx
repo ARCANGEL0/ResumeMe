@@ -32,6 +32,7 @@ export default function ResumeModelSelector() {
   const [modelName, setModelName] = useState('');
   const [listaModelos, setListaModelos] = useState<ResumeModel[]>([]);
   const [storageError, setStorageError] = useState(false);
+  const [toastMessage, setToastMessage] = useState('');
   const rootRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -59,6 +60,12 @@ export default function ResumeModelSelector() {
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, []);
+
+  useEffect(() => {
+    if (!toastMessage) return;
+    const timeout = window.setTimeout(() => setToastMessage(''), 2600);
+    return () => window.clearTimeout(timeout);
+  }, [toastMessage]);
 
   const handleSave = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -110,6 +117,7 @@ export default function ResumeModelSelector() {
       await saveResumeModel(updatedModel);
       setListaModelos((current) => [updatedModel, ...current.filter((item) => item.id !== model.id)].sort((a, b) => b.savedAt - a.savedAt));
       setStorageError(false);
+      setToastMessage(t(language, 'overwriteSuccess'));
     } catch {
       setStorageError(true);
     }
@@ -141,6 +149,7 @@ export default function ResumeModelSelector() {
 
   return (
     <div ref={rootRef} className={`resume-model-picker ${isOpen ? 'is-open' : ''}`}>
+      {toastMessage && <div className="resume-model-picker__toast" role="status" aria-live="polite">{toastMessage}</div>}
       <button
         type="button"
         className="resume-model-picker__trigger"

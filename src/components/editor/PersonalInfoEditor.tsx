@@ -1,10 +1,40 @@
-import { useState } from 'react';
+import { useState, type KeyboardEvent } from 'react';
 import ContactIcon from '../../ui/ContactIcon';
 import { getSocialPlatformLabel, t } from '../../i18n';
 import { useCVStore } from '../../store/cvStore';
 import { SOCIAL_PLATFORM_OPTIONS, type SocialPlatform } from '../../types/cv';
 import FieldEditor from './FieldEditor';
 import PhotoField from './PhotoField';
+
+interface EditableSectionTitleProps {
+  value: string;
+  onChange: (value: string) => void;
+}
+
+function EditableSectionTitle({ value, onChange }: EditableSectionTitleProps) {
+  const [isEditing, setIsEditing] = useState(false);
+
+  if (isEditing) {
+    return (
+      <input
+        autoFocus
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        onBlur={() => setIsEditing(false)}
+        onKeyDown={(event: KeyboardEvent<HTMLInputElement>) => {
+          if (event.key === 'Enter') setIsEditing(false);
+        }}
+        className="editor-section-title-input"
+      />
+    );
+  }
+
+  return (
+    <button type="button" className="editor-section-title" onClick={() => setIsEditing(true)}>
+      {value}
+    </button>
+  );
+}
 
 export default function PersonalInfoEditor() {
   const {
@@ -34,8 +64,7 @@ export default function PersonalInfoEditor() {
   return (
     <div className="editor-card">
       <div className="editor-card__intro">
-        <FieldEditor
-          label={t(language, 'sectionName')}
+        <EditableSectionTitle
           value={personalInfo.contactTitle || t(language, 'contactDetails')}
           onChange={(value) => updatePersonalInfo('contactTitle', value)}
         />
@@ -94,11 +123,9 @@ export default function PersonalInfoEditor() {
           uploadLabel={t(language, 'uploadPhoto')}
           removeLabel={t(language, 'removePhoto')}
         />
-        <FieldEditor
-          label={t(language, 'sectionName')}
+        <EditableSectionTitle
           value={personalInfo.summaryTitle || t(language, 'aboutMe')}
           onChange={(value) => updatePersonalInfo('summaryTitle', value)}
-          className="editor-field--full"
         />
         <FieldEditor
           label={t(language, 'professionalSummary')}
@@ -118,8 +145,7 @@ export default function PersonalInfoEditor() {
 
       <div className="editor-socials">
         <div className="editor-socials__header">
-          <FieldEditor
-            label={t(language, 'sectionName')}
+          <EditableSectionTitle
             value={personalInfo.socialTitle || t(language, 'socialLinks')}
             onChange={(value) => updatePersonalInfo('socialTitle', value)}
           />
