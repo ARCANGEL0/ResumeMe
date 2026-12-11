@@ -4,7 +4,7 @@ import { useCVStore } from '../../store/cvStore';
 import type { CVData } from '../../types/cv';
 import { TEMPLATE_THEMES } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
-import { getContactItems } from './templateUtils';
+import { getContactItems, getContactTitle } from './templateUtils';
 import { CustomSectionRegion, LinkedText, SectionBlockBody, type TemplateLayoutEditor } from './templateComponents';
 import RetroIcon, { XP_ICONS, getContactIconSrc, getSectionIconSrc } from '../../ui/RetroIcon';
 
@@ -71,7 +71,7 @@ export default function Windows({ data, layoutEditor }: Props) {
           }}
         >
           <RetroIcon src={XP_ICONS.documents} size={17} />
-          {`${displayName} - Curriculum Vitae`}
+          {`${displayName} - ${t(language, 'curriculumVitae')}`}
         </span>
         <span style={{ display: 'inline-flex', gap: '3px' }}>
           <TitleButton glyph="—" tint="linear-gradient(180deg, #6cb2fa 0%, #2f7fe4 48%, #0f5bc4 100%)" />
@@ -100,7 +100,7 @@ export default function Windows({ data, layoutEditor }: Props) {
             </div>
           )}
 
-          <XpPane icon={XP_ICONS.address} title={t(language, 'contact')}>
+          <XpPane icon={XP_ICONS.address} title={getContactTitle(personalInfo, language)}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '7px' }}>
               {contactItems.map((item) => (
                 <span key={item.key} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>

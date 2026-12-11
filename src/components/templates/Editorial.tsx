@@ -3,7 +3,7 @@ import { useCVStore } from '../../store/cvStore';
 import type { CVData } from '../../types/cv';
 import { TEMPLATE_THEMES } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
-import { getContactItems, getResumeRole } from './templateUtils';
+import { getContactItems, getContactTitle, getResumeRole, getSummaryTitle } from './templateUtils';
 import { ContactPanel, PhotoFrame, SectionColumn, SummaryBlock, type TemplateLayoutEditor } from './templateComponents';
 
 export default function Editorial({ data, layoutEditor }: { data: CVData; layoutEditor?: TemplateLayoutEditor }) {
@@ -29,13 +29,13 @@ export default function Editorial({ data, layoutEditor }: { data: CVData; layout
             {role && <div style={{ marginTop: 6, color: '#666', fontSize: 11 }}>{role}</div>}
           </header>
           <section style={{ marginTop: 17, padding: '17px 16px', border: '1px solid #aaa', borderRadius: 13 }}>
-            <h2 style={labelStyle}>{t(language, 'contact')}</h2><ContactPanel contactItems={contacts} theme={theme} contactStyle="stack" />
+            <h2 style={labelStyle}>{getContactTitle(personalInfo, language)}</h2><ContactPanel contactItems={contacts} theme={theme} contactStyle="stack" />
             <div style={{ marginTop: 22 }}><SectionColumn sections={leftSections} theme={theme} regionKey="left" layoutEditor={layoutEditor} gap="22px" /></div>
           </section>
         </aside>
         <main style={{ minWidth: 0 }}>
           {summary && <section style={{ marginBottom: 22, padding: '4px 0 17px', borderBottom: '1px solid #aaa' }}>
-            <h2 style={labelStyle}>{t(language, 'profile')}</h2>
+            <h2 style={labelStyle}>{getSummaryTitle(personalInfo, language)}</h2>
             <SummaryBlock summary={summary} theme={theme} />
           </section>}
           <div style={{ marginBottom: 24, padding: '4px 0 3px' }}><SectionColumn sections={rightSections} theme={theme} regionKey="right" layoutEditor={layoutEditor} gap="22px" /></div>

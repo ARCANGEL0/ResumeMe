@@ -4,7 +4,7 @@ import { useCVStore } from '../../store/cvStore';
 import type { CVData } from '../../types/cv';
 import { TEMPLATE_THEMES } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
-import { getContactItems } from './templateUtils';
+import { getContactItems, getContactTitle } from './templateUtils';
 import { CustomSectionRegion, LinkedText, SectionBlockBody, type TemplateLayoutEditor } from './templateComponents';
 import RetroIcon, { W95_ICONS, getContactIconSrc, getSectionIconSrc } from '../../ui/RetroIcon';
 
@@ -58,7 +58,7 @@ export default function Retro95({ data, layoutEditor }: Props) {
         >
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: 700, fontSize: '11.5px' }}>
             <RetroIcon src={W95_ICONS.notepad} size={16} />
-            {`${displayName} - Resume`}
+            {`${displayName} - ${t(language, 'resume')}`}
           </span>
           <span style={{ display: 'inline-flex', gap: '2px' }}>
             {['_', '□', '✕'].map((glyph) => (
@@ -85,7 +85,7 @@ export default function Retro95({ data, layoutEditor }: Props) {
         </div>
 
         <div style={{ display: 'flex', gap: '3px', padding: '3px 2px', fontSize: '11px' }}>
-          {['File', 'Edit', 'View', 'Insert', 'Help'].map((item) => (
+          {[t(language, 'menuFile'), t(language, 'menuEdit'), t(language, 'menuView'), t(language, 'menuInsert'), t(language, 'menuHelp')].map((item) => (
             <span key={item} style={{ padding: '1px 7px' }}>
               <u>{item.slice(0, 1)}</u>
               {item.slice(1)}
@@ -101,7 +101,7 @@ export default function Retro95({ data, layoutEditor }: Props) {
           ))}
           <span style={{ width: '2px', height: '20px', margin: '0 3px', background: '#808080', boxShadow: '1px 0 0 #ffffff' }} />
           <span style={{ flex: 1, padding: '2px 6px', background: '#ffffff', boxShadow: SUNKEN, fontSize: '10px', color: '#404040' }}>
-            {`C:\\Documents\\${displayName.replace(/\s+/g, '')}.doc`}
+            {t(language, 'documentsFolder').replace('{name}', displayName.replace(/\s+/g, '')) + '.doc'}
           </span>
         </div>
 
@@ -115,7 +115,7 @@ export default function Retro95({ data, layoutEditor }: Props) {
               </div>
             )}
 
-            <W95Group icon={W95_ICONS.address} title={t(language, 'contact')}>
+            <W95Group icon={W95_ICONS.address} title={getContactTitle(personalInfo, language)}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                 {contactItems.map((item) => (
                   <span key={item.key} style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
@@ -177,7 +177,7 @@ export default function Retro95({ data, layoutEditor }: Props) {
         >
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '2px 8px', boxShadow: SUNKEN, color: '#303030' }}>
             <RetroIcon src={W95_ICONS.computer} size={14} />
-            {`${contactItems.length} item(s)`}
+            {t(language, 'itemCount').replace('{count}', String(contactItems.length))}
           </span>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '2px 10px', boxShadow: SUNKEN }}>
             <RetroIcon src={W95_ICONS.computer} size={14} />

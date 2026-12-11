@@ -1,10 +1,10 @@
 import { Fragment, type CSSProperties, type SVGProps } from 'react';
-import { t } from '../../i18n';
+import { t as translate, type UILanguage } from '../../i18n';
 import { useCVStore } from '../../store/cvStore';
 import type { CVData, CVSection, TemplateId } from '../../types/cv';
 import { TEMPLATE_THEMES, type TemplateTheme } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
-import { getContactItems, getEntryDate, getEntryDetailLines, getEntrySubtitle, getEntryTitle, getResumeRole } from './templateUtils';
+import { getContactItems, getContactTitle, getEntryDate, getEntryDetailLines, getEntrySubtitle, getEntryTitle, getLocalizedFieldLabel, getResumeRole, getSummaryTitle } from './templateUtils';
 import {
   ContactPanel,
   CustomSectionRegion,
@@ -49,6 +49,7 @@ const PALETTES: Partial<Record<TemplateId, Partial<TemplateTheme>>> = {
 export default function ReferenceResume({ data, layoutEditor, template }: Props) {
   const language = useCVStore((state) => state.language);
   const { personalInfo, sections } = data;
+  const t = (targetLanguage: UILanguage, key: string) => key === 'profile' ? getSummaryTitle(personalInfo, targetLanguage) : key === 'contact' ? getContactTitle(personalInfo, targetLanguage) : translate(targetLanguage, key);
   const layout = ensureTemplateLayout(template, data.layoutOverride, sections);
   const theme = { ...TEMPLATE_THEMES[template], ...PALETTES[template] };
   const name = personalInfo.fullName || t(language, 'fullName');
@@ -220,11 +221,11 @@ export default function ReferenceResume({ data, layoutEditor, template }: Props)
 
   if (template === 'studio') {
     return <div style={{ ...page, padding: '25px 34px 32px', background: '#fbfbf8', color: '#303721', fontFamily: "'Courier New', monospace", fontSize: '9.2px', lineHeight: 1.4 }}>
-      <header style={{ paddingBottom: '19px', borderBottom: '1px solid #aeb49c' }}><div style={{ color: '#78845b' }}>{'"identity": {'}</div><h1 style={{ margin: '8px 0 4px 18px', color: 'inherit', fontSize: '31px', lineHeight: 1.05, overflowWrap: 'anywhere' }}><span style={{ color: '#778451' }}>{'"name":'}</span> {JSON.stringify(name)},</h1>{role && <div style={{ marginLeft: '18px' }}><span style={{ color: '#778451' }}>{'"role":'}</span> {JSON.stringify(role)},</div>}{contacts.length > 0 && <div style={{ margin: '10px 0 0 18px' }}>{contacts.map((item, index) => <div key={item.key}><span style={{ color: '#778451' }}>{`"${item.key}":`}</span> {JSON.stringify(item.value)}{index < contacts.length - 1 ? ',' : ''}</div>)}</div>}<div style={{ color: '#78845b' }}>{'}'},</div></header>
-      {summary && <section style={{ margin: '14px 0 16px' }}><div style={jsonKey}>{'"profile": {'}</div><p style={{ margin: '4px 0 4px 18px', whiteSpace: 'pre-wrap' }}>{JSON.stringify(summary)}</p><div style={jsonKey}>{'},'}</div></section>}
+      <header style={{ paddingBottom: '19px', borderBottom: '1px solid #aeb49c' }}><div style={{ color: '#78845b' }}>{`"${t(language, 'identityObject')}": {`}</div><h1 style={{ margin: '8px 0 4px 18px', color: 'inherit', fontSize: '31px', lineHeight: 1.05, overflowWrap: 'anywhere' }}><span style={{ color: '#778451' }}>{`"${getLocalizedFieldLabel('name', language)}":`}</span> {JSON.stringify(name)},</h1>{role && <div style={{ marginLeft: '18px' }}><span style={{ color: '#778451' }}>{`"${getLocalizedFieldLabel('role', language)}":`}</span> {JSON.stringify(role)},</div>}{contacts.length > 0 && <div style={{ margin: '10px 0 0 18px' }}>{contacts.map((item, index) => <div key={item.key}><span style={{ color: '#778451' }}>{`"${item.key}":`}</span> {JSON.stringify(item.value)}{index < contacts.length - 1 ? ',' : ''}</div>)}</div>}<div style={{ color: '#78845b' }}>{'}'},</div></header>
+      {summary && <section style={{ margin: '14px 0 16px' }}><div style={jsonKey}>{`"${getSummaryTitle(personalInfo, language)}": {`}</div><p style={{ margin: '4px 0 4px 18px', whiteSpace: 'pre-wrap' }}>{JSON.stringify(summary)}</p><div style={jsonKey}>{'},'}</div></section>}
       <div style={{ paddingLeft: '12px', borderLeft: '1px solid #c5c9b6' }}>
-        <CustomSectionRegion sections={region('main')} regionKey="main" layoutEditor={layoutEditor} gap="12px" renderSection={(section) => <JsonSection section={section} />} />
-        <CustomSectionRegion sections={region('side')} regionKey="side" layoutEditor={layoutEditor} gap="12px" renderSection={(section) => <JsonSection section={section} />} />
+        <CustomSectionRegion sections={region('main')} regionKey="main" layoutEditor={layoutEditor} gap="12px" renderSection={(section) => <JsonSection section={section} language={language} />} />
+        <CustomSectionRegion sections={region('side')} regionKey="side" layoutEditor={layoutEditor} gap="12px" renderSection={(section) => <JsonSection section={section} language={language} />} />
       </div>
       <div style={{ marginTop: '22px', textAlign: 'right', fontSize: '23px', fontWeight: 700, color: '#414a30' }}>{'};'}</div>
     </div>;
@@ -444,7 +445,7 @@ function HexonSectionGlyph({ type }: { type: CVSection['type'] | 'profile' | 'co
   }
 }
 
-function JsonSection({ section }: { section: CVSection }) {
+function JsonSection({ section, language }: { section: CVSection; language: UILanguage }) {
   const detailKeys = new Set(['position', 'degree', 'name', 'title', 'language', 'institution', 'company', 'issuer', 'startDate', 'endDate', 'date', 'isCurrent', 'showStartOnly', 'showEndOnly', 'description']);
   return <section style={{ color: '#414a30' }}>
     <div style={jsonKey}>{JSON.stringify(section.title)}: [</div>
@@ -455,10 +456,10 @@ function JsonSection({ section }: { section: CVSection }) {
       const date = getEntryDate(entry);
       return <div key={entry.id} style={{ margin: '4px 0 6px 18px', overflowWrap: 'anywhere' }}>
         <div style={{ color: '#42483a' }}>
-          <span style={{ color: '#73804e' }}>{'{'}</span> <span style={{ color: '#73804e' }}>{'"title":'}</span> {JSON.stringify(getEntryTitle(entry))}
-          {subtitle && <>, <span style={{ color: '#73804e' }}>{'"organization":'}</span> {JSON.stringify(subtitle)}</>}
-          {date && <>, <span style={{ color: '#73804e' }}>{'"period":'}</span> {JSON.stringify(date)}</>}
-          {extra.map(([key, value]) => <Fragment key={key}>, <span style={{ color: '#73804e' }}>{JSON.stringify(key)}:</span> {JSON.stringify(value)}</Fragment>)}
+          <span style={{ color: '#73804e' }}>{'{'}</span> <span style={{ color: '#73804e' }}>{`"${getLocalizedFieldLabel('title', language)}":`}</span> {JSON.stringify(getEntryTitle(entry))}
+          {subtitle && <>, <span style={{ color: '#73804e' }}>{`"${getLocalizedFieldLabel('organization', language)}":`}</span> {JSON.stringify(subtitle)}</>}
+          {date && <>, <span style={{ color: '#73804e' }}>{`"${getLocalizedFieldLabel('period', language)}":`}</span> {JSON.stringify(date)}</>}
+          {extra.map(([key, value]) => <Fragment key={key}>, <span style={{ color: '#73804e' }}>{JSON.stringify(getLocalizedFieldLabel(key, language))}:</span> {JSON.stringify(value)}</Fragment>)}
           {details.length === 0 && <span> {'}'}</span>}
         </div>
         {details.map((detail, detailIndex) => <div key={`${entry.id}-${detailIndex}`} style={{ marginLeft: '16px', color: '#68704e' }}>{`// ${detail}`}</div>)}

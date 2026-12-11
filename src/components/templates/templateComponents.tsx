@@ -512,7 +512,7 @@ function SectionRegionStack({
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap }}>
         {sections.map((section) => (
-          <div key={section.id} style={shellStyle}>
+          <div key={section.id} style={{ minWidth: 0, ...shellStyle }}>
             <SectionBlock section={section} theme={theme} onDark={onDark} />
           </div>
         ))}
@@ -624,7 +624,7 @@ function DraggableSection({
       className={`template-preview-section ${isSource ? 'is-source' : ''}`}
       onPointerDown={(event) => beginSectionDrag(event, layoutEditor, regionKey, section.id)}
     >
-      <div style={shellStyle}>
+      <div style={{ minWidth: 0, ...shellStyle }}>
         <SectionBlock section={section} theme={theme} onDark={onDark} />
       </div>
     </div>
@@ -903,7 +903,7 @@ function SkillsSection({
               {score > 0 && (
                 <div
                   role="meter"
-                  aria-label={`${name} proficiency`}
+                  aria-label={`${name} ${t(useCVStore.getState().language, 'proficiency')}`}
                   aria-valuemin={0}
                   aria-valuemax={5}
                   aria-valuenow={score}
@@ -936,7 +936,7 @@ function SkillsSection({
               {score > 0 && (
                 <div
                   role="meter"
-                  aria-label={`${name} proficiency`}
+                  aria-label={`${name} ${t(useCVStore.getState().language, 'proficiency')}`}
                   aria-valuemin={0}
                   aria-valuemax={5}
                   aria-valuenow={score}
@@ -964,7 +964,7 @@ function SkillsSection({
             <div key={entry.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
               <span>{name}</span>
               {score > 0 && (
-                <span role="meter" aria-label={`${name} proficiency`} aria-valuemin={0} aria-valuemax={5} aria-valuenow={score} style={{ display: 'inline-flex', flex: '0 0 auto', alignItems: 'flex-end', gap: '2px', height: '9px' }}>
+                <span role="meter" aria-label={`${name} ${t(useCVStore.getState().language, 'proficiency')}`} aria-valuemin={0} aria-valuemax={5} aria-valuenow={score} style={{ display: 'inline-flex', flex: '0 0 auto', alignItems: 'flex-end', gap: '2px', height: '9px' }}>
                   {barHeights.map((height, index) => (
                     <span key={index} style={{ width: '3px', height, background: index < score ? fillColor : lineColor }} />
                   ))}
@@ -990,7 +990,7 @@ function SkillsSection({
               {score > 0 && (
                 <div
                   role="meter"
-                  aria-label={`${name} proficiency`}
+                  aria-label={`${name} ${t(useCVStore.getState().language, 'proficiency')}`}
                   aria-valuemin={0}
                   aria-valuemax={5}
                   aria-valuenow={score}
@@ -1020,7 +1020,7 @@ function SkillsSection({
               {score > 0 && (
                 <span
                   role="meter"
-                  aria-label={`${name} proficiency`}
+                  aria-label={`${name} ${t(useCVStore.getState().language, 'proficiency')}`}
                   aria-valuemin={0}
                   aria-valuemax={5}
                   aria-valuenow={score}
@@ -1058,7 +1058,7 @@ function SkillsSection({
             <div key={entry.id} style={{ display: 'flex', justifyContent: 'space-between', gap: '10px', alignItems: 'center' }}>
               <span>{name}</span>
               {score > 0 && (
-                <span role="meter" aria-label={`${name} proficiency`} aria-valuemin={0} aria-valuemax={5} aria-valuenow={score} style={{ display: 'inline-flex', flex: '0 0 auto', gap: compact ? '3px' : '4px' }}>
+                <span role="meter" aria-label={`${name} ${t(useCVStore.getState().language, 'proficiency')}`} aria-valuemin={0} aria-valuemax={5} aria-valuenow={score} style={{ display: 'inline-flex', flex: '0 0 auto', gap: compact ? '3px' : '4px' }}>
                   {Array.from({ length: 5 }).map((_, index) => (
                     <span key={index} style={{ width: compact ? '5px' : '8px', height: compact ? '5px' : '8px', borderRadius: '999px', background: index < score ? fillColor : lineColor }} />
                   ))}
@@ -1269,7 +1269,7 @@ function LanguageEntry({
         </div>
         <div
           role="meter"
-          aria-label={`${name} proficiency`}
+          aria-label={`${name} ${t(useCVStore.getState().language, 'proficiency')}`}
           aria-valuemin={0}
           aria-valuemax={6}
           aria-valuenow={score}
@@ -1362,6 +1362,7 @@ function EntryBlock({
   return (
     <div
       style={{
+        minWidth: 0,
         position: 'relative',
         padding,
         borderRadius: theme.entryStyle === 'card' ? '14px' : 0,
@@ -1376,8 +1377,8 @@ function EntryBlock({
         <span style={{ position: 'absolute', left: '-5px', top: '6px', width: '8px', height: '8px', borderRadius: '999px', background: theme.accent }} />
       )}
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '14px', alignItems: 'baseline' }}>
-        <span style={{ color: titleColor, fontWeight: 700, fontSize: '12px' }}>{getEntryTitle(entry)}</span>
+      <div style={{ display: 'flex', minWidth: 0, justifyContent: 'space-between', gap: '14px', alignItems: 'baseline' }}>
+        <span style={{ minWidth: 0, overflowWrap: 'anywhere', color: titleColor, fontWeight: 700, fontSize: '12px' }}>{getEntryTitle(entry)}</span>
         {date && <span style={{ color: onDark ? 'rgba(255,255,255,0.72)' : theme.muted, fontSize: '10px', whiteSpace: 'nowrap' }}>{date}</span>}
       </div>
 

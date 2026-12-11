@@ -4,7 +4,7 @@ import type { CVData, CVSection } from '../../types/cv';
 import ContactIcon from '../../ui/ContactIcon';
 import { TEMPLATE_THEMES } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
-import { getContactItems, getResumeRole, getSkillLevelScore } from './templateUtils';
+import { getContactItems, getResumeRole, getSkillLevelScore, getSummaryTitle } from './templateUtils';
 import { CustomSectionRegion, LinkedText, SectionBlockBody, type TemplateLayoutEditor } from './templateComponents';
 
 export default function Bulletin({ data, layoutEditor }: { data: CVData; layoutEditor?: TemplateLayoutEditor }) {
@@ -35,7 +35,7 @@ export default function Bulletin({ data, layoutEditor }: { data: CVData; layoutE
       </header>
 
       {personalInfo.summary.trim() && <section style={{ margin: '0 0 24px', paddingBottom: 18, borderBottom: '4px solid #151515' }}>
-        <h2 style={fullHeading}>{t(language, 'profile')}</h2>
+        <h2 style={fullHeading}>{getSummaryTitle(personalInfo, language)}</h2>
         <p style={{ margin: 0, fontSize: 12, lineHeight: 1.7 }}>{personalInfo.summary.trim()}</p>
       </section>}
 
@@ -59,6 +59,7 @@ function DispatchSection({ section, theme }: { section: CVSection; theme: typeof
 }
 
 function SkillMeterSection({ section }: { section: CVSection }) {
+  const language = useCVStore((state) => state.language);
   return <section>
     <h2 style={sectionHeading}>{section.title}</h2>
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -66,7 +67,7 @@ function SkillMeterSection({ section }: { section: CVSection }) {
         const score = getSkillLevelScore(entry.fields.level || '');
         return <div key={entry.id}>
           <div style={{ marginBottom: 3, color: '#242424', fontSize: 11.5 }}>{entry.fields.name || entry.fields.title}</div>
-          {score > 0 && <div role="meter" aria-label={`${entry.fields.name || entry.fields.title} proficiency`} aria-valuemin={0} aria-valuemax={5} aria-valuenow={score} style={{ display: 'flex', gap: 2 }}>
+          {score > 0 && <div role="meter" aria-label={`${entry.fields.name || entry.fields.title} ${t(language, 'proficiency')}`} aria-valuemin={0} aria-valuemax={5} aria-valuenow={score} style={{ display: 'flex', gap: 2 }}>
             {Array.from({ length: 15 }).map((_, index) => <span key={index} style={{ width: 6, height: 6, flex: '0 0 6px', background: index < Math.round(score * 3) ? '#100b0b' : '#d9d9d9' }} />)}
           </div>}
         </div>;

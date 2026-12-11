@@ -1,4 +1,4 @@
-import { t, getSocialPlatformLabel } from '../../i18n';
+import { getSocialPlatformLabel, t, type UILanguage } from '../../i18n';
 import { useCVStore } from '../../store/cvStore';
 import type { CVData, CVEntry, CVSection } from '../../types/cv';
 import { TEMPLATE_THEMES } from './templateCatalog';
@@ -9,6 +9,7 @@ import {
   getEntryDetailLines,
   getEntrySubtitle,
   getEntryTitle,
+  getSummaryTitle,
   normalizeLanguageProficiency,
   toExternalHref,
 } from './templateUtils';
@@ -26,16 +27,16 @@ export default function Europass({ data, layoutEditor }: { data: CVData; layoutE
   const birthDate = formatEuropassDate(personalInfo.dateOfBirth || '');
   const details: Array<{ key: string; label: string; value: string; href?: string }> = [
     { key: 'dateOfBirth', label: t(language, 'dateOfBirth'), value: birthDate },
-    { key: 'nationality', label: 'Nationality', value: personalInfo.nationality || '' },
-    { key: 'gender', label: 'Gender', value: personalInfo.gender || '' },
-    { key: 'phone', label: `${t(language, 'phone')} number`, value: personalInfo.phone },
-    { key: 'email', label: `${t(language, 'email')} address`, value: personalInfo.email },
+    { key: 'nationality', label: t(language, 'nationality'), value: personalInfo.nationality || '' },
+    { key: 'gender', label: t(language, 'gender'), value: personalInfo.gender || '' },
+    { key: 'phone', label: t(language, 'phoneNumber'), value: personalInfo.phone },
+    { key: 'email', label: t(language, 'emailAddress'), value: personalInfo.email },
     { key: 'location', label: t(language, 'location'), value: personalInfo.location },
     ...contactItems.filter((item) => item.type === 'social').map((item) => {
       const social = personalInfo.socials.find((entry) => entry.id === item.key);
       return {
         key: item.key,
-        label: social ? getSocialPlatformLabel(language, social.platform) : 'Link',
+        label: social ? getSocialPlatformLabel(language, social.platform) : t(language, 'link'),
         value: social?.value || item.value,
         href: item.href,
       };
@@ -45,7 +46,7 @@ export default function Europass({ data, layoutEditor }: { data: CVData; layoutE
   return (
     <div style={{ minHeight: '297mm', boxSizing: 'border-box', padding: '0 18px 38px', background: '#ffffff', color: theme.text, fontFamily: theme.fontFamily, fontSize: '11px', lineHeight: 1.5 }}>
       <header style={{ margin: '0 -18px 14px', padding: '22px 18px 18px', background: '#ffffff' }}>
-        {showBranding && <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '11px' }}><EuropassBrand /></div>}
+        {showBranding && <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '11px' }}><EuropassBrand language={language} /></div>}
         <h1 style={{ margin: '0', color: '#000000', fontSize: '24px', fontWeight: 750, lineHeight: 1.15, overflowWrap: 'anywhere' }}>{name}</h1>
         <div style={{ height: '3px', margin: '12px 0 15px', background: '#000000' }} />
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', rowGap: '9px', color: '#000000', fontSize: '11px', lineHeight: 1.4 }}>
@@ -57,7 +58,7 @@ export default function Europass({ data, layoutEditor }: { data: CVData; layoutE
       </header>
 
       {personalInfo.summary.trim() && <section style={{ marginBottom: '22px' }}>
-        <EuropassSectionHeading title={t(language, 'profile')} />
+        <EuropassSectionHeading title={getSummaryTitle(personalInfo, language)} />
         <p style={{ margin: '0 0 0 20px', color: '#000000', lineHeight: 1.55 }}>{personalInfo.summary.trim()}</p>
       </section>}
 
@@ -77,16 +78,16 @@ export default function Europass({ data, layoutEditor }: { data: CVData; layoutE
   );
 }
 
-function EuropassBrand() {
+function EuropassBrand({ language }: { language: UILanguage }) {
   return (
-    <div aria-label="Europass" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', color: '#6d2e83' }}>
-      <EuFlag />
+    <div aria-label={t(language, 'europass')} style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', color: '#6d2e83' }}>
+      <EuFlag language={language} />
       <span style={{ fontSize: '27px', fontWeight: 700, letterSpacing: '-.045em', lineHeight: 1 }}>europass</span>
     </div>
   );
 }
 
-function EuFlag() {
+function EuFlag({ language }: { language: UILanguage }) {
   const stars = Array.from({ length: 12 }, (_, index) => {
     const angle = ((index * 30) - 90) * Math.PI / 180;
     const x = 30 + Math.cos(angle) * 10;
@@ -95,7 +96,7 @@ function EuFlag() {
   });
 
   return (
-    <svg role="img" aria-label="European Union flag" viewBox="0 0 60 40" width="60" height="40" style={{ display: 'block', flex: '0 0 auto' }}>
+    <svg role="img" aria-label={t(language, 'europeanUnionFlag')} viewBox="0 0 60 40" width="60" height="40" style={{ display: 'block', flex: '0 0 auto' }}>
       <rect width="60" height="40" fill="#003399" />
       <g fill="#ffcc00">{stars}</g>
     </svg>
@@ -111,7 +112,7 @@ function EuropassSectionHeading({ title }: { title: string }) {
   );
 }
 
-function EuropassSectionBody({ section, language }: { section: CVSection; language: string }) {
+function EuropassSectionBody({ section, language }: { section: CVSection; language: UILanguage }) {
   if (section.type === 'skills') {
     const skills = section.entries.map((entry) => entry.fields.name || entry.fields.title).filter(Boolean);
     return <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 0', marginLeft: '20px', fontSize: '12px' }}>
@@ -120,7 +121,7 @@ function EuropassSectionBody({ section, language }: { section: CVSection; langua
   }
 
   if (section.type === 'languages') {
-    return <EuropassLanguageTable section={section} />;
+    return <EuropassLanguageTable section={section} language={language} />;
   }
 
   return <div style={{ display: 'flex', flexDirection: 'column', gap: '17px', marginLeft: '20px' }}>
@@ -146,29 +147,29 @@ function EuropassEntry({ entry, language, sectionType }: { entry: CVEntry; langu
       {details.length > 0 && <ul style={{ margin: '12px 0 0 18px', padding: 0, color: '#000000', fontSize: '12px', lineHeight: 1.48 }}>
         {details.map((detail, index) => <li key={`${index}-${detail}`}>{detail}</li>)}
       </ul>}
-      {technologies && <div style={{ marginTop: '7px', color: '#000000', fontSize: '11px' }}><strong>Technologies:</strong> {technologies}</div>}
+      {technologies && <div style={{ marginTop: '7px', color: '#000000', fontSize: '11px' }}><strong>{t(language, 'technologies')}:</strong> {technologies}</div>}
       {entry.fields.url && <div style={{ marginTop: '7px', fontSize: '11px' }}><ResumeUrl value={entry.fields.url} sectionType={sectionType} style={{ color: '#000000' }} /></div>}
     </article>
   );
 }
 
-function EuropassLanguageTable({ section }: { section: CVSection }) {
+function EuropassLanguageTable({ section, language }: { section: CVSection; language: UILanguage }) {
   const entries = section.entries.map((entry) => ({ entry, language: entry.fields.language || entry.fields.name || entry.fields.title, level: normalizeLanguageProficiency(entry.fields.proficiency || '') || entry.fields.proficiency || '' })).filter((item) => item.language);
   if (!entries.length) return null;
 
   return <div style={{ marginLeft: '20px' }}>
-    <div style={{ marginBottom: '7px', fontSize: '12px' }}>Other language(s):</div>
+    <div style={{ marginBottom: '7px', fontSize: '12px' }}>{t(language, 'otherLanguages')}:</div>
     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '11px' }}>
       <thead><tr style={{ background: '#ffffff', textAlign: 'left' }}>
-        <th style={{ padding: '7px 9px', borderBottom: '1px solid #000000' }}>Language</th>
-        <th style={{ padding: '7px 9px', borderBottom: '1px solid #000000' }}>CEFR level</th>
+        <th style={{ padding: '7px 9px', borderBottom: '1px solid #000000' }}>{t(language, 'language')}</th>
+        <th style={{ padding: '7px 9px', borderBottom: '1px solid #000000' }}>{t(language, 'cefrLevel')}</th>
       </tr></thead>
       <tbody>{entries.map(({ entry, language, level }) => <tr key={entry.id} style={{ background: '#ffffff' }}>
         <th scope="row" style={{ padding: '7px 9px', textAlign: 'left', textTransform: 'uppercase', borderBottom: '1px solid #000000' }}>{language}</th>
         <td style={{ padding: '7px 9px', borderBottom: '1px solid #000000' }}>{level}</td>
       </tr>)}</tbody>
     </table>
-    <div style={{ marginTop: '7px', color: '#000000', fontSize: '10px', fontStyle: 'italic' }}>Levels: A1 and A2 Basic user; B1 and B2 Independent user; C1 and C2 Proficient user</div>
+    <div style={{ marginTop: '7px', color: '#000000', fontSize: '10px', fontStyle: 'italic' }}>{t(language, 'languageLevels')}</div>
   </div>;
 }
 

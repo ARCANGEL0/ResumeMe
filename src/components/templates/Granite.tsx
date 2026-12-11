@@ -3,7 +3,7 @@ import { useCVStore } from '../../store/cvStore';
 import type { CVData } from '../../types/cv';
 import { TEMPLATE_THEMES } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
-import { getContactItems } from './templateUtils';
+import { getContactItems, getSummaryTitle } from './templateUtils';
 import { ContactPanel, PhotoFrame, SectionColumn, SummaryBlock, type TemplateLayoutEditor } from './templateComponents';
 
 interface Props { data: CVData; layoutEditor?: TemplateLayoutEditor }
@@ -29,7 +29,7 @@ export default function Granite({ data, layoutEditor }: Props) {
         {personalInfo.photo && <div style={{ justifySelf: 'end' }}><PhotoFrame photo={personalInfo.photo} size={76} radius="0" border="1px solid #c2c8c9" /></div>}
       </header>
       {summary && <section style={{ padding: '16px 44px', background: '#f0f1f1', color: '#3e4446' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '90px minmax(0, 1fr)', gap: '20px' }}><div style={{ color: '#616b6d', fontSize: '8px', fontWeight: 700, letterSpacing: '0.13em', textTransform: 'uppercase' }}>{t(language, 'profile')}</div><SummaryBlock summary={summary} theme={theme} /></div>
+        <div style={{ display: 'grid', gridTemplateColumns: '90px minmax(0, 1fr)', gap: '20px' }}><div style={{ color: '#616b6d', fontSize: '8px', fontWeight: 700, letterSpacing: '0.13em', textTransform: 'uppercase' }}>{getSummaryTitle(personalInfo, language)}</div><SummaryBlock summary={summary} theme={theme} /></div>
       </section>}
       <main style={{ padding: '28px 44px 0' }}><SectionColumn sections={career} theme={theme} regionKey="main" layoutEditor={layoutEditor} gap="27px" /></main>
       {supporting.length > 0 && <footer style={{ margin: '28px 44px 40px', padding: '17px 19px 19px', border: '1px solid #c8cdce', background: '#fafafa' }}><SectionColumn sections={supporting} theme={theme} regionKey="footer" layoutEditor={layoutEditor} gap="19px" /></footer>}

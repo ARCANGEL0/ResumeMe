@@ -389,7 +389,14 @@ export default function ZoomablePreview({ children, className }: ZoomablePreview
     const updateViewportMode = () => {
       const mobile = window.innerWidth <= 1024;
       setIsMobileViewport(mobile);
-      setBaseScale(getBaseScaleForViewport(window.innerWidth));
+      if (mobile) {
+        setBaseScale(getBaseScaleForViewport(window.innerWidth));
+      } else {
+        const viewportWidth = viewportRef.current?.clientWidth ?? window.innerWidth;
+        const paperWidth = paperRef.current?.offsetWidth ?? 794;
+        const availableWidth = Math.max(280, viewportWidth - 36);
+        setBaseScale(Math.min(1, availableWidth / Math.max(paperWidth, 1)));
+      }
     };
 
     updateViewportMode();
@@ -419,15 +426,22 @@ export default function ZoomablePreview({ children, className }: ZoomablePreview
 
   useEffect(() => {
     const paper = paperRef.current;
-    if (!paper) return;
+    const viewport = viewportRef.current;
+    if (!paper || !viewport) return;
 
     const measure = () => {
-      setPaperSize({ width: paper.offsetWidth, height: paper.offsetHeight });
+      const width = paper.offsetWidth;
+      setPaperSize({ width, height: paper.offsetHeight });
+      if (window.innerWidth > 1024) {
+        const availableWidth = Math.max(280, viewport.clientWidth - 36);
+        setBaseScale(Math.min(1, availableWidth / Math.max(width, 1)));
+      }
     };
 
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(paper);
+    observer.observe(viewport);
     return () => observer.disconnect();
   }, []);
 

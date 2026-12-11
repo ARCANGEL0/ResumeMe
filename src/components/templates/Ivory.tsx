@@ -34,7 +34,7 @@ export default function Ivory({ data, layoutEditor }: { data: CVData; layoutEdit
       {contacts.length > 0 && <div style={{ margin: '0 0 27px 98px', paddingBottom: 13, textAlign: 'center', borderBottom: '1px solid #d1d1d1', fontSize: 10.5 }}><ContactPanel contactItems={contacts} theme={theme} contactStyle="inline" align="center" /></div>}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 21 }}>
         {summary && <section style={{ display: 'grid', gridTemplateColumns: '155px minmax(0,1fr)', gap: 20, alignItems: 'start' }}>
-          <h2 style={{ margin: 0, paddingTop: 2, color: '#858585', fontFamily: 'Georgia, serif', fontVariant: 'small-caps', fontSize: 15, letterSpacing: '.045em' }}>Objective</h2>
+          <h2 style={{ margin: 0, paddingTop: 2, color: '#858585', fontFamily: 'Georgia, serif', fontVariant: 'small-caps', fontSize: 15, letterSpacing: '.045em' }}>{t(language, 'objective')}</h2>
           <div style={{ paddingTop: 13, borderTop: '1px solid #888' }}><SummaryBlock summary={summary} theme={theme} /></div>
         </section>}
         <CustomSectionRegion sections={orderedSections} regionKey="main" layoutEditor={layoutEditor} gap="21px" renderSection={sectionRow} />

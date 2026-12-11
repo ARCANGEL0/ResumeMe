@@ -29,7 +29,7 @@ export default function Creative({ data, layoutEditor }: Props) {
     <div style={page}>
       <aside style={{ minWidth: 0, padding: '36px 24px 40px', background: theme.sidebarBg, color: theme.sidebarText }}>
         {personalInfo.photo && <div style={{ marginBottom: '24px' }}><PhotoFrame photo={personalInfo.photo} size={72} radius="0" border="1px solid rgba(255,255,255,0.55)" /></div>}
-        <div style={{ marginBottom: '9px', color: 'rgba(255,255,255,0.64)', fontSize: '8px', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase' }}>Curriculum vitae</div>
+        <div style={{ marginBottom: '9px', color: 'rgba(255,255,255,0.64)', fontSize: '8px', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase' }}>{t(language, 'curriculumVitae')}</div>
         <h1 style={{ margin: 0, color: theme.sidebarText, fontFamily: "'Georgia', serif", fontSize: '29px', fontWeight: 500, lineHeight: 1.06, letterSpacing: '-0.025em', overflowWrap: 'anywhere' }}>{displayName}</h1>
         {contactItems.length > 0 && <div style={{ marginTop: '22px', paddingTop: '17px', borderTop: '1px solid rgba(255,255,255,0.22)' }}><ContactPanel contactItems={contactItems} theme={theme} contactStyle="stack" onDark /></div>}
         {summary && <section style={{ marginTop: '24px', paddingTop: '19px', borderTop: '1px solid rgba(255,255,255,0.22)' }}>

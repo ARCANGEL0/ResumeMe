@@ -6,11 +6,13 @@ import { TEMPLATE_THEMES } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
 import {
   getContactItems,
+  getContactTitle,
   getEntryDate,
   getEntryDetailLines,
   getEntrySubtitle,
   getEntryTitle,
   getLangLevel,
+  getSummaryTitle,
 } from './templateUtils';
 import ContactIcon from '../../ui/ContactIcon';
 import { CustomSectionRegion, LinkedText, PhotoFrame, ResumeUrl, type TemplateLayoutEditor } from './templateComponents';
@@ -94,7 +96,7 @@ export default function Toon({ data, layoutEditor }: Props) {
           )}
           {summary && (
             <div style={{ position: 'relative', zIndex: 2, minWidth: 0, maxWidth: '100%', marginTop: '14px' }}>
-              <ToonCard color={CARD_COLORS[0]} title={t(language, 'profile')}>
+              <ToonCard color={CARD_COLORS[0]} title={getSummaryTitle(personalInfo, language)}>
                 {summary}
               </ToonCard>
             </div>
@@ -105,7 +107,7 @@ export default function Toon({ data, layoutEditor }: Props) {
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 0.78fr) minmax(0, 1.55fr)', gap: '14px', alignItems: 'start' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           {contactItems.length > 0 && (
-            <ToonCard color={CARD_COLORS[1]} title={t(language, 'contact')}>
+              <ToonCard color={CARD_COLORS[1]} title={getContactTitle(personalInfo, language)}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
                 {contactItems.map((item) => (
                   <span key={item.key} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>

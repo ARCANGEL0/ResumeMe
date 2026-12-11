@@ -24,28 +24,28 @@ export default function North({ data, layoutEditor }: { data: CVData; layoutEdit
   const contactRow = (item: typeof contacts[number]) => (
     <div key={item.key} style={{ display: 'grid', gridTemplateColumns: '22px minmax(0,1fr)', gap: 9, alignItems: 'start', margin: '0 0 8px', color: '#444', fontSize: 9.5, lineHeight: 1.5 }}>
       <span style={{ display: 'grid', placeItems: 'center', width: 20, height: 20, background: '#303030', color: '#fff' }}><ContactIcon name={item.icon} style={{ width: 12, height: 12 }} /></span>
-      <LinkedText href={item.href} style={{ overflowWrap: 'anywhere' }}>{item.value}</LinkedText>
+      <LinkedText href={item.href} style={{ display: 'block', minWidth: 0, overflowWrap: 'anywhere' }}>{item.value}</LinkedText>
     </div>
   );
 
   return (
-    <div style={{ minHeight: '297mm', padding: '31px 36px 42px', background: '#fff', color: '#353535', fontFamily: "Arial, 'Helvetica Neue', sans-serif", fontSize: 10, lineHeight: 1.55 }}>
-      <header style={{ display: 'grid', gridTemplateColumns: personalInfo.photo ? 'minmax(0,1fr) 106px' : 'minmax(0,1fr)', gap: 22, alignItems: 'center', padding: '7px 0 21px', borderBottom: '2px solid #383838' }}>
-        <div>
+    <div style={{ boxSizing: 'border-box', width: '100%', maxWidth: '100%', minHeight: '297mm', padding: '31px 36px 42px', overflow: 'hidden', background: '#fff', color: '#353535', fontFamily: "Arial, 'Helvetica Neue', sans-serif", fontSize: 10, lineHeight: 1.55 }}>
+      <header style={{ display: 'grid', minWidth: 0, gridTemplateColumns: personalInfo.photo ? 'minmax(0,1fr) 106px' : 'minmax(0,1fr)', gap: 22, alignItems: 'center', padding: '7px 0 21px', borderBottom: '2px solid #383838' }}>
+        <div style={{ minWidth: 0 }}>
           <h1 style={{ margin: 0, color: '#363636', fontSize: 31, fontWeight: 400, lineHeight: 1.05, letterSpacing: '.12em', textTransform: 'uppercase', overflowWrap: 'anywhere' }}>{name}</h1>
           {role && <div style={{ marginTop: 7, color: '#444', fontSize: 11, fontWeight: 600, letterSpacing: '.2em', textTransform: 'uppercase' }}>{role}</div>}
         </div>
         {personalInfo.photo && <div style={{ justifySelf: 'end' }}><PhotoFrame photo={personalInfo.photo} size={102} radius="50%" border="1px solid #595959" /></div>}
       </header>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '160px minmax(0,1fr)', gap: 27, marginTop: 22 }}>
-        <aside style={{ paddingRight: 17, borderRight: '1px solid #444' }}>
+      <div style={{ display: 'grid', minWidth: 0, gridTemplateColumns: '160px minmax(0,1fr)', gap: 27, marginTop: 22 }}>
+        <aside style={{ minWidth: 0, paddingRight: 17, borderRight: '1px solid #444' }}>
           <h2 style={sideHeading}>{getContactTitle(personalInfo, language)}</h2>
           {core.map(contactRow)}
           {socials.length > 0 && <section style={{ marginTop: 25 }}><h2 style={sideHeading}>{getSocialTitle(personalInfo, language)}</h2>{socials.map(contactRow)}</section>}
           <section style={{ marginTop: 25 }}><SectionColumn sections={sideSections} theme={theme} regionKey="sidebar" layoutEditor={layoutEditor} gap="23px" /></section>
         </aside>
-        <main style={{ minWidth: 0 }}>
+        <main style={{ minWidth: 0, overflow: 'hidden' }}>
           {summary && <section style={{ marginBottom: 22, paddingBottom: 16, borderBottom: '1px solid #555' }}><h2 style={mainHeading}>{getSummaryTitle(personalInfo, language)}</h2><SummaryBlock summary={summary} theme={theme} /></section>}
           <SectionColumn sections={mainSections} theme={theme} regionKey="main" layoutEditor={layoutEditor} gap="23px" />
         </main>

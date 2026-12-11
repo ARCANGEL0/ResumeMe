@@ -1,9 +1,9 @@
-import { t } from '../../i18n';
+import { t, type UILanguage } from '../../i18n';
 import { useCVStore } from '../../store/cvStore';
 import type { CVData, CVSection } from '../../types/cv';
 import { TEMPLATE_THEMES } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
-import { getContactItems, getEntryDate, getEntryDetailLines, getEntrySubtitle, getEntryTitle } from './templateUtils';
+import { getContactItems, getEntryDate, getEntryDetailLines, getEntrySubtitle, getEntryTitle, getSummaryTitle } from './templateUtils';
 import { ContactPanel, CustomSectionRegion, PhotoFrame, ResumeUrl, SectionBlockBody, SummaryBlock, type TemplateLayoutEditor } from './templateComponents';
 
 export default function Zenith({ data, layoutEditor }: { data: CVData; layoutEditor?: TemplateLayoutEditor }) {
@@ -18,7 +18,7 @@ export default function Zenith({ data, layoutEditor }: { data: CVData; layoutEdi
   const summary = personalInfo.summary.trim();
 
   const renderSection = (section: CVSection) => (
-    <WaypointSection key={section.id} section={section} theme={theme} />
+    <WaypointSection key={section.id} section={section} theme={theme} language={language} />
   );
 
   return (
@@ -31,7 +31,7 @@ export default function Zenith({ data, layoutEditor }: { data: CVData; layoutEdi
         {personalInfo.photo && <div style={{ justifySelf: 'end' }}><PhotoFrame photo={personalInfo.photo} size={92} radius="50%" border="2px solid #ddd" /></div>}
       </header>
       {summary && <section style={{ margin: '0 42px 25px', padding: '15px 19px', background: '#f5f5f5', color: '#444' }}>
-        <div style={{ marginBottom: 6, color: '#777', fontSize: 8, fontWeight: 700, letterSpacing: '.14em', textTransform: 'uppercase' }}>{t(language, 'profile')}</div><SummaryBlock summary={summary} theme={theme} />
+        <div style={{ marginBottom: 6, color: '#777', fontSize: 8, fontWeight: 700, letterSpacing: '.14em', textTransform: 'uppercase' }}>{getSummaryTitle(personalInfo, language)}</div><SummaryBlock summary={summary} theme={theme} />
       </section>}
       <main style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 210px', gap: 31, padding: '8px 42px 42px' }}>
         <section style={{ minWidth: 0, paddingRight: 18 }}>
@@ -45,7 +45,7 @@ export default function Zenith({ data, layoutEditor }: { data: CVData; layoutEdi
   );
 }
 
-function WaypointSection({ section, theme }: { section: CVSection; theme: typeof TEMPLATE_THEMES.zenith }) {
+function WaypointSection({ section, theme, language }: { section: CVSection; theme: typeof TEMPLATE_THEMES.zenith; language: UILanguage }) {
   const headingStyle = { margin: '0 0 11px', color: '#25282b', fontSize: 11, fontWeight: 800, letterSpacing: '.12em', lineHeight: 1.3, textTransform: 'uppercase' as const, paddingBottom: 7, borderBottom: '1px solid #c8c8c8' };
   if (section.type === 'skills' || section.type === 'languages') {
     return <section><h2 style={headingStyle}>{section.title}</h2><SectionBlockBody section={section} theme={theme} /></section>;
@@ -61,7 +61,7 @@ function WaypointSection({ section, theme }: { section: CVSection; theme: typeof
           const subtitle = getEntrySubtitle(entry);
           return (
             <article key={entry.id} style={{ display: 'grid', gridTemplateColumns: 'minmax(55px, 72px) minmax(0,1fr)', gap: 10, alignItems: 'start', minWidth: 0 }}>
-              <div style={{ padding: '5px 6px', background: '#f0f0f0', color: '#4a4a4a', fontSize: 8.5, fontWeight: 700, lineHeight: 1.3, textAlign: 'center', overflowWrap: 'anywhere' }}>{date || `ENTRY ${String(entryIndex + 1).padStart(2, '0')}`}</div>
+                <div style={{ padding: '5px 6px', background: '#f0f0f0', color: '#4a4a4a', fontSize: 8.5, fontWeight: 700, lineHeight: 1.3, textAlign: 'center', overflowWrap: 'anywhere' }}>{date || `${t(language, 'entry').toUpperCase()} ${String(entryIndex + 1).padStart(2, '0')}`}</div>
               <div style={{ minWidth: 0, overflowWrap: 'anywhere' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, alignItems: 'baseline', minWidth: 0 }}><strong style={{ minWidth: 0, color: '#202020', fontSize: 11, overflowWrap: 'anywhere' }}>{getEntryTitle(entry)}</strong></div>
                 {subtitle && <div style={{ marginTop: 2, color: '#333', fontWeight: 600 }}>{subtitle}</div>}

@@ -1,7 +1,7 @@
 import LanguageSelector from '../../ui/LanguageSelector';
 import ResumeMark from '../../ui/ResumeMark';
 
-import { getTemplateName, t } from '../../i18n';
+import { getLocalizedRegionLabel, getTemplateName, t } from '../../i18n';
 import { useCallback, useEffect, useState } from 'react';
 import { useCVStore } from '../../store/cvStore';
 import { TEMPLATES, type TemplateLayoutState } from '../../types/cv';
@@ -85,7 +85,7 @@ export default function TemplateSelector() {
         type="button"
         onClick={() => setSidebarOpen(!sidebarOpen)}
         className="template-sidebar-toggle no-print"
-        aria-label="Toggle templates"
+        aria-label={t(language, 'toggleTemplates')}
       >
         {sidebarOpen ? '✕' : '☰'}
       </button>
@@ -116,7 +116,7 @@ export default function TemplateSelector() {
               <div className="editor-section-heading">{t(language, 'templates')}</div>
               {selectedTemplate === 'europass' && <label style={{ display: 'flex', alignItems: 'center', gap: '9px', marginBottom: '12px', padding: '10px 12px', border: '1px solid var(--clr-border)', borderRadius: '10px', color: 'var(--clr-text)', fontSize: '12px', cursor: 'pointer' }}>
                 <input type="checkbox" checked={showEuropassBranding ?? true} onChange={(event) => setShowEuropassBranding(event.target.checked)} />
-                <span>Show Europass logo and title</span>
+                <span>{t(language, 'showEuropassBranding')}</span>
               </label>}
               <div className="template-list">
                 {TEMPLATES.map((template) => {
@@ -198,10 +198,10 @@ function TemplatePreview({
   onDragStart: (regionKey: string, sectionId: string) => void;
   onDropSection: (sourceRegion: string, targetRegion: string, sectionId: string, targetIndex: number) => void;
 }) {
-  const { personalInfo, sections, selectedTemplate, showEuropassBranding } = useCVStore();
+  const { language, personalInfo, sections, selectedTemplate, showEuropassBranding } = useCVStore();
   const cvData = { personalInfo, sections, selectedTemplate, layoutOverride, showEuropassBranding };
   const regionLabels = Object.fromEntries(
-    getTemplateLayoutPreset(selectedTemplate).regions.map((region) => [region.key, region.label]),
+    getTemplateLayoutPreset(selectedTemplate).regions.map((region) => [region.key, getLocalizedRegionLabel(language, region.label)]),
   );
 
   return (

@@ -213,8 +213,36 @@ export function getEntryTitle(entry: CVEntry): string {
     entry.fields.language ||
     entry.fields.institution ||
     entry.fields.company ||
-    'Entry'
+    ''
   );
+}
+
+const FIELD_LABEL_KEYS: Record<string, string> = {
+  name: 'name',
+  title: 'titleField',
+  position: 'position',
+  degree: 'degree',
+  language: 'languageField',
+  organization: 'company',
+  company: 'company',
+  institution: 'institution',
+  issuer: 'issuer',
+  period: 'date',
+  date: 'date',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  location: 'location',
+  description: 'description',
+  technologies: 'technologies',
+  url: 'url',
+  contact: 'contactDetails',
+  profile: 'profile',
+  role: 'role',
+};
+
+export function getLocalizedFieldLabel(field: string, language: UILanguage): string {
+  const key = FIELD_LABEL_KEYS[field];
+  return key ? t(language, key) : field;
 }
 
 export function getEntrySubtitle(entry: CVEntry): string {
@@ -246,7 +274,7 @@ export function getEntryDate(entry: CVEntry, lang?: string): string {
   }
 
   if (startDate || endDate) {
-    return [startDate, isCurrent ? (lang ? t(lang as UILanguage, 'present') : 'Present') : endDate].filter(Boolean).join(' - ');
+  return [startDate, isCurrent ? t((lang as UILanguage) || DEFAULT_LANGUAGE, 'present') : endDate].filter(Boolean).join(' - ');
   }
 
   return entry.fields.date || '';

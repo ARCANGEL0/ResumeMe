@@ -4,7 +4,7 @@ import { useCVStore } from '../../store/cvStore';
 import type { CVData, CVEntry, CVSection } from '../../types/cv';
 import { TEMPLATE_THEMES } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
-import { getContactItems, getEntryDate, getEntryDetailLines, getEntrySubtitle, getEntryTitle, getResumeRole, getSummaryTitle } from './templateUtils';
+import { getContactItems, getContactTitle, getEntryDate, getEntryDetailLines, getEntrySubtitle, getEntryTitle, getResumeRole, getSummaryTitle } from './templateUtils';
 import { CustomSectionRegion, LinkedText, ResumeUrl, SummaryBlock, type TemplateLayoutEditor } from './templateComponents';
 
 export default function Summit({ data, layoutEditor }: { data: CVData; layoutEditor?: TemplateLayoutEditor }) {
@@ -29,7 +29,7 @@ export default function Summit({ data, layoutEditor }: { data: CVData; layoutEdi
   return (
     <div style={{ minHeight: '297mm', boxSizing: 'border-box', padding: '0 35px 40px', background: '#ffffff', color: '#252525', fontFamily: "Arial, 'Helvetica Neue', sans-serif", fontSize: 10.5, lineHeight: 1.55 }}>
       <header style={{ display: 'grid', gridTemplateColumns: '68px minmax(0,1fr)', minHeight: 102, margin: '0 -35px', padding: '0 35px 12px' }}>
-        <div aria-label="Apex cube mark" style={{ display: 'grid', placeItems: 'center', alignSelf: 'start', width: 68, height: 74, color: '#111111' }}>
+        <div aria-hidden="true" style={{ display: 'grid', placeItems: 'center', alignSelf: 'start', width: 68, height: 74, color: '#111111' }}>
           <svg viewBox="0 0 64 64" role="img" aria-hidden="true" style={{ width: 52, height: 52 }}>
             <path d="M32 4 56 18 32 32 8 18 32 4ZM8 18v28l24 14 24-14V18M32 32v28" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" />
           </svg>
@@ -41,7 +41,7 @@ export default function Summit({ data, layoutEditor }: { data: CVData; layoutEdi
       </header>
 
       {orderedContacts.length > 0 && (
-        <ApexRow label={t(language, 'contact')}>
+        <ApexRow label={getContactTitle(personalInfo, language)}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0,1fr))', columnGap: 28, rowGap: 9 }}>
             {orderedContacts.map((item) => {
               const href = item.href || (item.key === 'email' ? `mailto:${item.value}` : item.key === 'phone' ? `tel:${item.value.replace(/[^+\d]/g, '')}` : undefined);

@@ -11,6 +11,7 @@ import {
   getEntrySubtitle,
   getEntryTitle,
   getLangLevel,
+  getSummaryTitle,
 } from './templateUtils';
 import ContactIcon from '../../ui/ContactIcon';
 import { CustomSectionRegion, LinkedText, ResumeUrl, type TemplateLayoutEditor } from './templateComponents';
@@ -75,7 +76,7 @@ export default function Vellum({ data, layoutEditor }: Props) {
         <div style={{ borderRight: `1px solid ${RULE}` }}>
           {summary && (
             <Band>
-              <BandHeading title={t(language, 'profile')} />
+              <BandHeading title={getSummaryTitle(personalInfo, language)} />
               <div style={{ padding: '16px 34px 22px', color: SOFT, textAlign: 'justify' }}>{summary}</div>
             </Band>
           )}

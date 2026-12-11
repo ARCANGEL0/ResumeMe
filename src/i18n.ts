@@ -447,7 +447,36 @@ export function getDropSectionLabel(language: UILanguage): string {
 export function getRegionDropLabel(language: UILanguage, regionLabel: string): string {
   const translation = getTranslation(language);
   const prefix = translation.labels.dropHere || getTranslation(DEFAULT_LANGUAGE).labels.dropHere || 'Drop here';
-  return `${prefix}: ${regionLabel}`;
+  return `${prefix}: ${getLocalizedRegionLabel(language, regionLabel)}`;
+}
+
+const REGION_LABEL_KEYS: Record<string, string> = {
+  Main: 'mainRegion',
+  Sidebar: 'sidebarRegion',
+  'Bottom Left': 'bottomLeftRegion',
+  'Bottom Right': 'bottomRightRegion',
+  Career: 'careerRegion',
+  Education: 'educationRegion',
+  Skills: 'skillsRegion',
+  Additional: 'additionalRegion',
+  Profile: 'profileRegion',
+  Experience: 'experienceRegion',
+  Left: 'leftRegion',
+  Right: 'rightRegion',
+  Side: 'sideRegion',
+  Lead: 'leadRegion',
+  Support: 'supportRegion',
+  Middle: 'middleRegion',
+  Meta: 'metaRegion',
+  'Support Left': 'supportLeftRegion',
+  'Support Right': 'supportRightRegion',
+  Aside: 'asideRegion',
+  Bottom: 'bottomRegion',
+};
+
+export function getLocalizedRegionLabel(language: UILanguage, regionLabel: string): string {
+  const key = REGION_LABEL_KEYS[regionLabel];
+  return key ? t(language, key) : regionLabel;
 }
 
 // Get developed by text

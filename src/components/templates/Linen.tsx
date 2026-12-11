@@ -3,7 +3,7 @@ import { useCVStore } from '../../store/cvStore';
 import type { CVData } from '../../types/cv';
 import { TEMPLATE_THEMES } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
-import { getContactItems } from './templateUtils';
+import { getContactItems, getSummaryTitle } from './templateUtils';
 import { ContactPanel, PhotoFrame, SectionColumn, SummaryBlock, type TemplateLayoutEditor } from './templateComponents';
 
 interface Props { data: CVData; layoutEditor?: TemplateLayoutEditor }
@@ -29,7 +29,7 @@ export default function Linen({ data, layoutEditor }: Props) {
         {contactItems.length > 0 && <div style={{ marginTop: '13px', fontFamily: 'Arial, sans-serif' }}><ContactPanel contactItems={contactItems} theme={theme} contactStyle="inline" /></div>}
       </header>
       {summary && <section style={{ display: 'grid', gridTemplateColumns: '88px minmax(0, 1fr)', gap: '22px', margin: '20px 46px 25px', padding: '0 0 17px', borderBottom: '1px solid #d8d3ca', color: '#514c45' }}>
-        <div style={{ fontFamily: 'Arial, sans-serif', color: '#70695f', fontSize: '8px', fontWeight: 700, letterSpacing: '0.13em', textTransform: 'uppercase' }}>{t(language, 'profile')}</div><SummaryBlock summary={summary} theme={theme} />
+        <div style={{ fontFamily: 'Arial, sans-serif', color: '#70695f', fontSize: '8px', fontWeight: 700, letterSpacing: '0.13em', textTransform: 'uppercase' }}>{getSummaryTitle(personalInfo, language)}</div><SummaryBlock summary={summary} theme={theme} />
       </section>}
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 220px', gap: '32px', padding: '0 46px 42px' }}>
         <main style={{ minWidth: 0 }}><SectionColumn sections={career} theme={theme} regionKey="main" layoutEditor={layoutEditor} gap="28px" /></main>

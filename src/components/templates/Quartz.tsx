@@ -3,7 +3,7 @@ import { useCVStore } from '../../store/cvStore';
 import type { CVData } from '../../types/cv';
 import { TEMPLATE_THEMES } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
-import { getContactItems, getResumeRole } from './templateUtils';
+import { getContactItems, getResumeRole, getSummaryTitle } from './templateUtils';
 import { ContactPanel, PhotoFrame, SectionColumn, SummaryBlock, type TemplateLayoutEditor } from './templateComponents';
 
 export default function Quartz({ data, layoutEditor }: { data: CVData; layoutEditor?: TemplateLayoutEditor }) {
@@ -45,7 +45,7 @@ export default function Quartz({ data, layoutEditor }: { data: CVData; layoutEdi
               <path d="m10 1.8 7.5 4.3v7.8L10 18.2l-7.5-4.3V6.1L10 1.8Z" />
               <path d="m6.5 7 3.5 2 3.5-2M10 9v4" />
             </svg>
-            <span>{t(language, 'profile')}</span>
+        <span>{getSummaryTitle(personalInfo, language)}</span>
           </div>
           <h1 style={{ margin: 0, color: '#172a35', fontSize: 32, fontWeight: 700, letterSpacing: '-.04em', lineHeight: 1.05, overflowWrap: 'anywhere' }}>{name}</h1>
           {role && <div style={{ marginTop: 6, color: '#536671', fontSize: 12, fontWeight: 550, letterSpacing: '.04em' }}>{role}</div>}
@@ -61,7 +61,7 @@ export default function Quartz({ data, layoutEditor }: { data: CVData; layoutEdi
       </div>}
 
       {summary && <section style={{ display: 'grid', gridTemplateColumns: '112px minmax(0,1fr)', gap: 16, alignItems: 'start', margin: '19px 0 22px', padding: '13px 16px', background: '#f2f6f8', borderLeft: '3px solid #087e8b' }}>
-        <h2 style={{ margin: '2px 0 0', color: '#087e8b', fontSize: 9, fontWeight: 700, letterSpacing: '.16em', textTransform: 'uppercase' }}>{t(language, 'profile')}</h2>
+        <h2 style={{ margin: '2px 0 0', color: '#087e8b', fontSize: 9, fontWeight: 700, letterSpacing: '.16em', textTransform: 'uppercase' }}>{getSummaryTitle(personalInfo, language)}</h2>
         <SummaryBlock summary={summary} theme={theme} />
       </section>}
 

@@ -6,6 +6,7 @@ import { TEMPLATE_THEMES } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
 import {
   getContactItems,
+  getContactTitle,
   getEntryDate,
   getEntryDetailLines,
   getEntrySubtitle,
@@ -84,7 +85,7 @@ export default function Lagoon({ data, layoutEditor }: Props) {
         <div style={{ padding: '16px 22px 30px', color: '#eef4f4' }}>
           {contactItems.length > 0 && (
             <div style={{ marginBottom: '26px' }}>
-              <LagoonHeading title={t(language, 'contact')} />
+              <LagoonHeading title={getContactTitle(personalInfo, language)} />
               <div style={{ display: 'flex', flexDirection: 'column', gap: '9px' }}>
                 {contactItems.map((item) => (
                   <span key={item.key} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
