@@ -2,7 +2,7 @@ import { type CSSProperties } from 'react';
 import { t } from '../../i18n';
 import { useCVStore } from '../../store/cvStore';
 import type { CVData, CVSection } from '../../types/cv';
-import { TEMPLATE_THEMES } from './templateCatalog';
+import { getTemplateTheme } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
 import {
   getContactItems,
@@ -30,7 +30,7 @@ const CARD_COLORS = ['#f7c9e0', '#c8f0d8', '#d7d2f7', '#ffe08a', '#ffcdb2', '#bf
 
 export default function Toon({ data, layoutEditor }: Props) {
   const language = useCVStore((state) => state.language);
-  const theme = TEMPLATE_THEMES['toon'];
+  const theme = getTemplateTheme('toon', data.templateAccents?.toon);
   const { personalInfo, sections } = data;
   const layoutState = ensureTemplateLayout('toon', data.layoutOverride, sections);
   const displayName = personalInfo.fullName || t(language, 'fullName');

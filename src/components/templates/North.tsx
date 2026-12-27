@@ -2,14 +2,14 @@ import { t } from '../../i18n';
 import { useCVStore } from '../../store/cvStore';
 import type { CVData } from '../../types/cv';
 import ContactIcon from '../../ui/ContactIcon';
-import { TEMPLATE_THEMES } from './templateCatalog';
+import { TEMPLATE_THEMES, withAccentColor } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
 import { getContactItems, getContactTitle, getResumeRole, getSocialTitle, getSummaryTitle } from './templateUtils';
 import { LinkedText, PhotoFrame, SectionColumn, SummaryBlock, type TemplateLayoutEditor } from './templateComponents';
 
 export default function North({ data, layoutEditor }: { data: CVData; layoutEditor?: TemplateLayoutEditor }) {
   const language = useCVStore((state) => state.language);
-  const theme = { ...TEMPLATE_THEMES.north, fontFamily: "Arial, 'Helvetica Neue', sans-serif", accent: '#303030', accentSoft: '#efefef', entryStyle: 'plain' as const, skillStyle: 'parallelogram' as const, languageStyle: 'parallelogram' as const };
+  const theme = withAccentColor({ ...TEMPLATE_THEMES.north, fontFamily: "Arial, 'Helvetica Neue', sans-serif", accent: '#303030', accentSoft: '#efefef', entryStyle: 'plain' as const, skillStyle: 'parallelogram' as const, languageStyle: 'parallelogram' as const }, data.templateAccents?.north);
   const { personalInfo, sections } = data;
   const layout = ensureTemplateLayout('north', data.layoutOverride, sections);
   const mainSections = getSectionsForRegion(sections, layout, 'main');

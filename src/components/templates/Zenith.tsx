@@ -1,14 +1,14 @@
 import { t, type UILanguage } from '../../i18n';
 import { useCVStore } from '../../store/cvStore';
 import type { CVData, CVSection } from '../../types/cv';
-import { TEMPLATE_THEMES } from './templateCatalog';
+import { TEMPLATE_THEMES, withAccentColor } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
 import { getContactItems, getEntryDate, getEntryDetailLines, getEntrySubtitle, getEntryTitle, getSummaryTitle } from './templateUtils';
 import { ContactPanel, CustomSectionRegion, PhotoFrame, ResumeUrl, SectionBlockBody, SummaryBlock, type TemplateLayoutEditor } from './templateComponents';
 
 export default function Zenith({ data, layoutEditor }: { data: CVData; layoutEditor?: TemplateLayoutEditor }) {
   const language = useCVStore((state) => state.language);
-  const theme = { ...TEMPLATE_THEMES.zenith, entryStyle: 'plain' as const, skillStyle: 'list' as const, languageStyle: 'words' as const };
+  const theme = withAccentColor({ ...TEMPLATE_THEMES.zenith, entryStyle: 'plain' as const, skillStyle: 'list' as const, languageStyle: 'words' as const }, data.templateAccents?.zenith);
   const { personalInfo, sections } = data;
   const layout = ensureTemplateLayout('zenith', data.layoutOverride, sections);
   const career = getSectionsForRegion(sections, layout, 'lead');

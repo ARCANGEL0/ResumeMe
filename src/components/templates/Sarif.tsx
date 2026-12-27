@@ -8,6 +8,7 @@ import ContactIcon from '../../ui/ContactIcon';
 import { getContactItems, getEntryTitle, getEntryDate, getEntryDetailLines, getSkillLevelScore } from './templateUtils';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
 import { LinkedText, ResumeUrl, type TemplateLayoutEditor } from './templateComponents';
+import { getTemplateTheme } from './templateCatalog';
 
 interface Props {
   data: CVData;
@@ -15,10 +16,10 @@ interface Props {
 }
 
 const G = {
-  gold: '#C9A84C',
-  goldBright: '#E8C547',
-  goldDim: '#9A7B2C',
-  goldDark: '#8B6914',
+  gold: 'var(--template-accent, #C9A84C)',
+  goldBright: 'var(--template-accent-alt, #E8C547)',
+  goldDim: 'var(--template-accent-dark, #9A7B2C)',
+  goldDark: 'var(--template-accent, #8B6914)',
   black: '#0A0A0A',
   blackPanel: '#151515',
   grey: '#1E1E1E',
@@ -721,6 +722,7 @@ function SarifDropZone({
 
 export default function Sarif({ data, layoutEditor }: Props) {
   const language = useCVStore((state) => state.language);
+  const theme = getTemplateTheme('sarif', data.templateAccents?.sarif);
   const { personalInfo, sections } = data;
   const displayName = personalInfo.fullName || t(language, 'fullName');
   const contactItems = getContactItems(personalInfo, language);
@@ -731,7 +733,7 @@ export default function Sarif({ data, layoutEditor }: Props) {
   const mainSections = getSectionsForRegion(sections, layoutState, 'main');
 
   return (
-    <div style={S.container}>
+    <div style={{ ...S.container, '--template-accent': theme.accent, '--template-accent-alt': theme.accentAlt, '--template-accent-dark': theme.accentDark } as CSSProperties}>
       <div style={S.bgDark} />
       <div style={S.bgGold} />
 

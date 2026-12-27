@@ -2,14 +2,14 @@ import type { CSSProperties, ReactNode } from 'react';
 import { t } from '../../i18n';
 import { useCVStore } from '../../store/cvStore';
 import type { CVData, CVEntry, CVSection } from '../../types/cv';
-import { TEMPLATE_THEMES } from './templateCatalog';
+import { TEMPLATE_THEMES, withAccentColor } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
 import { getContactItems, getContactTitle, getEntryDate, getEntryDetailLines, getEntrySubtitle, getEntryTitle, getResumeRole, getSummaryTitle } from './templateUtils';
 import { CustomSectionRegion, LinkedText, ResumeUrl, SummaryBlock, type TemplateLayoutEditor } from './templateComponents';
 
 export default function Summit({ data, layoutEditor }: { data: CVData; layoutEditor?: TemplateLayoutEditor }) {
   const language = useCVStore((state) => state.language);
-  const theme = { ...TEMPLATE_THEMES.summit, entryStyle: 'plain' as const, accent: '#111111', accentSoft: '#f1f1f1', summaryStyle: 'plain' as const };
+  const theme = withAccentColor({ ...TEMPLATE_THEMES.summit, entryStyle: 'plain' as const, accent: '#111111', accentSoft: '#f1f1f1', summaryStyle: 'plain' as const }, data.templateAccents?.summit);
   const { personalInfo, sections } = data;
   const layout = ensureTemplateLayout('summit', data.layoutOverride, sections);
   const mainSections = getSectionsForRegion(sections, layout, 'main');

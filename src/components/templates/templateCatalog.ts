@@ -978,3 +978,42 @@ export const TEMPLATE_THEMES: Record<TemplateId, TemplateTheme> = {
     nameLetterSpacing: '0.02em',
   },
 };
+
+function mixHex(color: string, target: number, weight: number): string {
+  const normalized = color.replace('#', '');
+  if (!/^[\da-f]{6}$/i.test(normalized)) return color;
+  const channels = [0, 2, 4].map((offset) => Number.parseInt(normalized.slice(offset, offset + 2), 16));
+  return `#${channels.map((channel) => Math.round(channel * (1 - weight) + target * weight).toString(16).padStart(2, '0')).join('')}`;
+}
+
+function contrastAgainstWhite(color: string): number {
+  const normalized = color.replace('#', '');
+  if (!/^[\da-f]{6}$/i.test(normalized)) return 1;
+  const channels = [0, 2, 4].map((offset) => Number.parseInt(normalized.slice(offset, offset + 2), 16) / 255);
+  const luminance = channels.map((channel) => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4);
+  const relative = 0.2126 * luminance[0]! + 0.7152 * luminance[1]! + 0.0722 * luminance[2]!;
+  return 1.05 / (relative + 0.05);
+}
+
+function getReadableAccent(color: string): string {
+  let readable = color;
+  while (contrastAgainstWhite(readable) < 4.5) readable = mixHex(readable, 0, 0.08);
+  return readable;
+}
+
+export function getTemplateTheme(templateId: TemplateId, accentOverride?: string): TemplateTheme {
+  return withAccentColor(TEMPLATE_THEMES[templateId], accentOverride, templateId === 'europass');
+}
+
+export function withAccentColor(theme: TemplateTheme, accentOverride?: string, fixed = false): TemplateTheme {
+  if (!accentOverride || !/^#[\da-f]{6}$/i.test(accentOverride) || fixed) return theme;
+  const readableAccent = getReadableAccent(accentOverride);
+  return {
+    ...theme,
+    accent: readableAccent,
+    accentAlt: mixHex(readableAccent, 255, 0.24),
+    accentSoft: mixHex(accentOverride, 255, 0.92),
+    accentDark: mixHex(readableAccent, 0, 0.2),
+    ...(theme.sidebarBg === theme.accent ? { sidebarBg: accentOverride } : {}),
+  };
+}

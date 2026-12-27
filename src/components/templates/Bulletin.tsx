@@ -2,14 +2,14 @@ import { t } from '../../i18n';
 import { useCVStore } from '../../store/cvStore';
 import type { CVData, CVSection } from '../../types/cv';
 import ContactIcon from '../../ui/ContactIcon';
-import { TEMPLATE_THEMES } from './templateCatalog';
+import { getTemplateTheme, type TemplateTheme } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
 import { getContactItems, getResumeRole, getSkillLevelScore, getSummaryTitle } from './templateUtils';
 import { CustomSectionRegion, LinkedText, SectionBlockBody, type TemplateLayoutEditor } from './templateComponents';
 
 export default function Bulletin({ data, layoutEditor }: { data: CVData; layoutEditor?: TemplateLayoutEditor }) {
   const language = useCVStore((state) => state.language);
-  const theme = { ...TEMPLATE_THEMES.bulletin, fontFamily: "'Arial', 'Helvetica Neue', sans-serif", text: '#171717', muted: '#383838', line: '#1b1b1b', accent: '#090909', accentSoft: '#f0f0f0', entryStyle: 'plain' as const, sectionHeading: 'underline' as const, skillStyle: 'list' as const };
+  const theme = getTemplateTheme('bulletin', data.templateAccents?.bulletin);
   const { personalInfo, sections } = data;
   const layout = ensureTemplateLayout('bulletin', data.layoutOverride, sections);
   const career = getSectionsForRegion(sections, layout, 'main');
@@ -21,7 +21,7 @@ export default function Bulletin({ data, layoutEditor }: { data: CVData; layoutE
   const contactRow = (item: typeof contacts[number]) => <div key={item.key} style={{ display: 'flex', alignItems: 'center', gap: 9, marginTop: 5, fontSize: 11.5, lineHeight: 1.35 }}><ContactIcon name={item.icon} style={{ width: 17, height: 17, flexShrink: 0 }} /><LinkedText href={item.href}>{item.value}</LinkedText></div>;
 
   return (
-    <div style={{ minHeight: '297mm', padding: '35px 43px 42px', background: '#fff', color: '#171717', fontFamily: "Arial, 'Helvetica Neue', sans-serif", fontSize: 10.5, lineHeight: 1.65 }}>
+      <div style={{ minHeight: '297mm', padding: '35px 43px 42px', background: '#fff', color: '#171717', fontFamily: "Arial, 'Helvetica Neue', sans-serif", fontSize: 10.5, lineHeight: 1.65 }}>
       <header style={{ position: 'relative', minHeight: 171, margin: '-35px -43px 18px', padding: '42px 43px 21px', overflow: 'hidden', background: '#fff' }}>
         <svg aria-hidden="true" viewBox="0 0 360 180" style={{ position: 'absolute', top: 0, right: 0, width: 360, height: 180 }}>
           <path d="M108 0h110l-58 79H59Z" fill="#bcbcbc" />
@@ -51,7 +51,7 @@ export default function Bulletin({ data, layoutEditor }: { data: CVData; layoutE
   );
 }
 
-function DispatchSection({ section, theme }: { section: CVSection; theme: typeof TEMPLATE_THEMES.bulletin }) {
+function DispatchSection({ section, theme }: { section: CVSection; theme: TemplateTheme }) {
   return <section>
     <h2 style={sectionHeading}>{section.title}</h2>
     <SectionBlockBody section={section} theme={{ ...theme, skillStyle: 'list' }} />

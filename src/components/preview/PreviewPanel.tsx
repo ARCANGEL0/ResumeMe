@@ -12,13 +12,14 @@ function isValidTemplateId(id: string): id is TemplateId {
 }
 
 export default function PreviewPanel() {
-  const { personalInfo, sections, selectedTemplate, showEuropassBranding, templateLayouts } = useCVStore(
+  const { personalInfo, sections, selectedTemplate, showEuropassBranding, templateLayouts, templateAccents } = useCVStore(
     useShallow((state) => ({
       personalInfo: state.personalInfo,
       sections: state.sections,
       selectedTemplate: state.selectedTemplate,
       showEuropassBranding: state.showEuropassBranding,
       templateLayouts: state.templateLayouts,
+      templateAccents: state.templateAccents,
     }))
   );
   const safeTemplate = isValidTemplateId(selectedTemplate) ? selectedTemplate : 'beacon';
@@ -29,8 +30,9 @@ export default function PreviewPanel() {
       selectedTemplate: safeTemplate,
       layoutOverride: templateLayouts[safeTemplate],
       showEuropassBranding,
+      templateAccents,
     }),
-    [personalInfo, sections, safeTemplate, showEuropassBranding, templateLayouts]
+    [personalInfo, sections, safeTemplate, showEuropassBranding, templateLayouts, templateAccents]
   );
   const Component = getTemplate(safeTemplate);
 

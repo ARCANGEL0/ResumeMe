@@ -2,7 +2,7 @@ import { Fragment, type CSSProperties, type SVGProps } from 'react';
 import { t as translate, type UILanguage } from '../../i18n';
 import { useCVStore } from '../../store/cvStore';
 import type { CVData, CVSection, TemplateId } from '../../types/cv';
-import { TEMPLATE_THEMES, type TemplateTheme } from './templateCatalog';
+import { TEMPLATE_THEMES, type TemplateTheme, withAccentColor } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
 import { getContactItems, getContactTitle, getEntryDate, getEntryDetailLines, getEntrySubtitle, getEntryTitle, getLocalizedFieldLabel, getResumeRole, getSummaryTitle } from './templateUtils';
 import {
@@ -51,7 +51,7 @@ export default function ReferenceResume({ data, layoutEditor, template }: Props)
   const { personalInfo, sections } = data;
   const t = (targetLanguage: UILanguage, key: string) => key === 'profile' ? getSummaryTitle(personalInfo, targetLanguage) : key === 'contact' ? getContactTitle(personalInfo, targetLanguage) : translate(targetLanguage, key);
   const layout = ensureTemplateLayout(template, data.layoutOverride, sections);
-  const theme = { ...TEMPLATE_THEMES[template], ...PALETTES[template] };
+  const theme = withAccentColor({ ...TEMPLATE_THEMES[template], ...PALETTES[template] }, data.templateAccents?.[template]);
   const name = personalInfo.fullName || t(language, 'fullName');
   const role = getResumeRole(personalInfo);
   const summary = personalInfo.summary.trim();

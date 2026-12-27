@@ -12,6 +12,7 @@ export default function ResumeModelSelector() {
     sections,
     selectedTemplate,
     showEuropassBranding,
+    templateAccents,
     templateLayouts,
     loadDocument,
     setTemplateLayout,
@@ -22,6 +23,7 @@ export default function ResumeModelSelector() {
       sections: state.sections,
       selectedTemplate: state.selectedTemplate,
       showEuropassBranding: state.showEuropassBranding,
+      templateAccents: state.templateAccents,
       templateLayouts: state.templateLayouts,
       loadDocument: state.loadDocument,
       setTemplateLayout: state.setTemplateLayout,
@@ -77,6 +79,7 @@ export default function ResumeModelSelector() {
       sections,
       selectedTemplate,
       showEuropassBranding,
+      templateAccents,
     };
     const mdl: ResumeModel = {
       id: `mdl-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
@@ -107,6 +110,7 @@ export default function ResumeModelSelector() {
       sections,
       selectedTemplate,
       showEuropassBranding,
+      templateAccents,
     },
     templateLayouts,
   });

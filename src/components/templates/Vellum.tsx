@@ -2,7 +2,7 @@ import { type CSSProperties, type ReactNode } from 'react';
 import { t } from '../../i18n';
 import { useCVStore } from '../../store/cvStore';
 import type { CVData, CVSection } from '../../types/cv';
-import { TEMPLATE_THEMES } from './templateCatalog';
+import { getTemplateTheme } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
 import {
   getContactItems,
@@ -27,7 +27,7 @@ const RULE = '#cfcfcf';
 
 export default function Vellum({ data, layoutEditor }: Props) {
   const language = useCVStore((state) => state.language);
-  const theme = TEMPLATE_THEMES['vellum'];
+  const theme = getTemplateTheme('vellum', data.templateAccents?.vellum);
   const { personalInfo, sections } = data;
   const layoutState = ensureTemplateLayout('vellum', data.layoutOverride, sections);
   const displayName = personalInfo.fullName || t(language, 'fullName');

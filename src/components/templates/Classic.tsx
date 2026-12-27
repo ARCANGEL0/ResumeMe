@@ -3,7 +3,7 @@ import { type CSSProperties } from 'react';
 import { t } from '../../i18n';
 import { useCVStore } from '../../store/cvStore';
 import type { CVData } from '../../types/cv';
-import { TEMPLATE_THEMES } from './templateCatalog';
+import { getTemplateTheme } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
 import { getContactItems } from './templateUtils';
 import { HeaderBlock, SectionColumn, SummaryBlock, type TemplateLayoutEditor } from './templateComponents';
@@ -15,7 +15,7 @@ interface Props {
 
 export default function Classic({ data, layoutEditor }: Props) {
   const language = useCVStore((state) => state.language);
-  const theme = TEMPLATE_THEMES['classic'];
+  const theme = getTemplateTheme('classic', data.templateAccents?.classic);
   const { personalInfo, sections } = data;
   const layoutState = ensureTemplateLayout('classic', data.layoutOverride, sections);
   const displayName = personalInfo.fullName || t(language, 'fullName');

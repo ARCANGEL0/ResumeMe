@@ -161,7 +161,13 @@
     "modelsUnavailable": "Saved models are unavailable in this browser",
     "overwriteModel": "Save current version",
     "overwriteSuccess": "Template updated successfully",
-    "deleteModel": "Delete saved template"
+    "deleteModel": "Delete saved template",
+    "templateColor": "Template color",
+    "templateColorUnavailable": "Color customization is not available for this template",
+    "colorPresets": "Color presets",
+    "color": "color",
+    "customColor": "Custom color",
+    "resetColor": "Reset to template default"
   },
   "sectionTitles": {
     "education": "Education",

@@ -1,14 +1,14 @@
 import { t } from '../../i18n';
 import { useCVStore } from '../../store/cvStore';
 import type { CVData } from '../../types/cv';
-import { TEMPLATE_THEMES } from './templateCatalog';
+import { getTemplateTheme } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
 import { getContactItems, getContactTitle, getResumeRole, getSummaryTitle } from './templateUtils';
 import { ContactPanel, PhotoFrame, SectionColumn, SummaryBlock, type TemplateLayoutEditor } from './templateComponents';
 
 export default function Editorial({ data, layoutEditor }: { data: CVData; layoutEditor?: TemplateLayoutEditor }) {
   const language = useCVStore((state) => state.language);
-  const theme = { ...TEMPLATE_THEMES.editorial, entryStyle: 'plain' as const };
+  const theme = getTemplateTheme('editorial', data.templateAccents?.editorial);
   const { personalInfo, sections } = data;
   const layout = ensureTemplateLayout('editorial', data.layoutOverride, sections);
   const leftSections = getSectionsForRegion(sections, layout, 'left');

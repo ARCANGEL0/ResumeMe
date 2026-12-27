@@ -1,7 +1,7 @@
 import { t } from '../../i18n';
 import { useCVStore } from '../../store/cvStore';
 import type { CVData } from '../../types/cv';
-import { TEMPLATE_THEMES } from './templateCatalog';
+import { getTemplateTheme } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
 import { getContactItems, getSummaryTitle } from './templateUtils';
 import { ContactPanel, PhotoFrame, SectionColumn, SummaryBlock, type TemplateLayoutEditor } from './templateComponents';
@@ -10,7 +10,7 @@ interface Props { data: CVData; layoutEditor?: TemplateLayoutEditor }
 
 export default function Granite({ data, layoutEditor }: Props) {
   const language = useCVStore((state) => state.language);
-  const theme = TEMPLATE_THEMES.granite;
+  const theme = getTemplateTheme('granite', data.templateAccents?.granite);
   const { personalInfo, sections } = data;
   const layout = ensureTemplateLayout('granite', data.layoutOverride, sections);
   const displayName = personalInfo.fullName || t(language, 'fullName');

@@ -2,7 +2,7 @@ import { type CSSProperties } from 'react';
 import { t } from '../../i18n';
 import { useCVStore } from '../../store/cvStore';
 import type { CVData } from '../../types/cv';
-import { TEMPLATE_THEMES } from './templateCatalog';
+import { getTemplateTheme } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
 import { getContactItems } from './templateUtils';
 import {
@@ -19,7 +19,7 @@ interface Props {
 
 export default function Praxis({ data, layoutEditor }: Props) {
   const language = useCVStore((state) => state.language);
-  const theme = TEMPLATE_THEMES['praxis'];
+  const theme = getTemplateTheme('praxis', data.templateAccents?.praxis);
   const { personalInfo, sections } = data;
   const layoutState = ensureTemplateLayout('praxis', data.layoutOverride, sections);
   const displayName = personalInfo.fullName || t(language, 'fullName');

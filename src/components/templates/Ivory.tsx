@@ -1,14 +1,14 @@
 import { t } from '../../i18n';
 import { useCVStore } from '../../store/cvStore';
 import type { CVData, CVSection } from '../../types/cv';
-import { TEMPLATE_THEMES } from './templateCatalog';
+import { TEMPLATE_THEMES, withAccentColor } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
 import { getContactItems } from './templateUtils';
 import { ContactPanel, CustomSectionRegion, PhotoFrame, SectionBlockBody, SummaryBlock, type TemplateLayoutEditor } from './templateComponents';
 
 export default function Ivory({ data, layoutEditor }: { data: CVData; layoutEditor?: TemplateLayoutEditor }) {
   const language = useCVStore((state) => state.language);
-  const theme = { ...TEMPLATE_THEMES.ivory, fontFamily: "'Courier New', Courier, monospace", page: '#fff', text: '#363636', muted: '#6f6f6f', line: '#999', accent: '#858585', accentSoft: '#f5f5f5', entryStyle: 'plain' as const, skillStyle: 'list' as const, languageStyle: 'words' as const };
+  const theme = withAccentColor({ ...TEMPLATE_THEMES.ivory, fontFamily: "'Courier New', Courier, monospace", page: '#fff', text: '#363636', muted: '#6f6f6f', line: '#999', accent: '#858585', accentSoft: '#f5f5f5', entryStyle: 'plain' as const, skillStyle: 'list' as const, languageStyle: 'words' as const }, data.templateAccents?.ivory);
   const { personalInfo, sections } = data;
   const layout = ensureTemplateLayout('ivory', data.layoutOverride, sections);
   const orderedSections = [...getSectionsForRegion(sections, layout, 'main'), ...getSectionsForRegion(sections, layout, 'side')];

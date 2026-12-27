@@ -2,7 +2,7 @@ import { type CSSProperties } from 'react';
 import { t } from '../../i18n';
 import { useCVStore } from '../../store/cvStore';
 import type { CVData, CVSection } from '../../types/cv';
-import { TEMPLATE_THEMES } from './templateCatalog';
+import { getTemplateTheme } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
 import {
   getContactItems,
@@ -23,16 +23,16 @@ interface Props {
   layoutEditor?: TemplateLayoutEditor;
 }
 
-const SLATE = '#3a3d42';
-const SLATE_DEEP = '#1c1e21';
-const AMBER = '#e8a33d';
-const AMBER_DEEP = '#c07f21';
+const SLATE = 'var(--template-accent-dark)';
+const SLATE_DEEP = 'var(--template-accent-dark)';
+const AMBER = 'var(--template-accent)';
+const AMBER_DEEP = 'var(--template-accent-dark)';
 const INK = '#2f3438';
 const MUTED = '#5a6167';
 
 export default function Lagoon({ data, layoutEditor }: Props) {
   const language = useCVStore((state) => state.language);
-  const theme = TEMPLATE_THEMES['lagoon'];
+  const theme = getTemplateTheme('lagoon', data.templateAccents?.lagoon);
   const { personalInfo, sections } = data;
   const layoutState = ensureTemplateLayout('lagoon', data.layoutOverride, sections);
   const displayName = personalInfo.fullName || t(language, 'fullName');
@@ -54,7 +54,7 @@ export default function Lagoon({ data, layoutEditor }: Props) {
   const mainSections = getSectionsForRegion(sections, layoutState, 'main');
 
   return (
-    <div style={baseStyle}>
+    <div style={{ ...baseStyle, '--template-accent': theme.accent, '--template-accent-dark': theme.accentDark } as CSSProperties}>
       <aside
         style={{
           display: 'flex',

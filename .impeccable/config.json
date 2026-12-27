@@ -11,6 +11,12 @@
         ],
         "createdAt": "2026-12-10T22:54:50.370Z",
         "reason": "Intentional template summary card accent shared by the theme system"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-27T18:40:38.409Z",
+        "reason": "Agent: Inter is the existing global font stack for body and controls; this color-picker feature leaves it unchanged"
       }
     ]
   }

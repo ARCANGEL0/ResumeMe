@@ -1,7 +1,7 @@
 import { t } from '../../i18n';
 import { useCVStore } from '../../store/cvStore';
 import type { CVData } from '../../types/cv';
-import { TEMPLATE_THEMES } from './templateCatalog';
+import { getTemplateTheme } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
 import { getContactItems } from './templateUtils';
 import { ContactPanel, PhotoFrame, SectionColumn, SummaryBlock, type TemplateLayoutEditor } from './templateComponents';
@@ -10,7 +10,7 @@ interface Props { data: CVData; layoutEditor?: TemplateLayoutEditor }
 
 export default function Executive({ data, layoutEditor }: Props) {
   const language = useCVStore((state) => state.language);
-  const theme = TEMPLATE_THEMES.executive;
+  const theme = getTemplateTheme('executive', data.templateAccents?.executive);
   const { personalInfo, sections } = data;
   const layout = ensureTemplateLayout('executive', data.layoutOverride, sections);
   const displayName = personalInfo.fullName || t(language, 'fullName');

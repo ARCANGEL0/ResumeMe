@@ -2,7 +2,7 @@ import { type CSSProperties } from 'react';
 import { t } from '../../i18n';
 import { useCVStore } from '../../store/cvStore';
 import type { CVData } from '../../types/cv';
-import { TEMPLATE_THEMES } from './templateCatalog';
+import { getTemplateTheme } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
 import { getContactItems } from './templateUtils';
 import {
@@ -20,7 +20,7 @@ interface Props {
 
 export default function Portrait({ data, layoutEditor }: Props) {
   const language = useCVStore((state) => state.language);
-  const theme = TEMPLATE_THEMES['portrait'];
+  const theme = getTemplateTheme('portrait', data.templateAccents?.portrait);
   const { personalInfo, sections } = data;
   const layoutState = ensureTemplateLayout('portrait', data.layoutOverride, sections);
   const displayName = personalInfo.fullName || t(language, 'fullName');

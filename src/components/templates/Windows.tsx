@@ -2,7 +2,7 @@ import { type CSSProperties, type ReactNode } from 'react';
 import { t } from '../../i18n';
 import { useCVStore } from '../../store/cvStore';
 import type { CVData } from '../../types/cv';
-import { TEMPLATE_THEMES } from './templateCatalog';
+import { getTemplateTheme } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
 import { getContactItems, getContactTitle } from './templateUtils';
 import { CustomSectionRegion, LinkedText, SectionBlockBody, type TemplateLayoutEditor } from './templateComponents';
@@ -14,17 +14,15 @@ interface Props {
 }
 
 const XP = {
-  titleBar: 'linear-gradient(180deg, #0a60d8 0%, #3f93f2 6%, #1c74e8 14%, #0b5bd3 42%, #0a55c9 88%, #2f81ea 100%)',
   taskPane: 'linear-gradient(180deg, #6d9fe0 0%, #9dc0ec 12%, #c3d8f2 34%, #d9e6f8 100%)',
   paneHead: 'linear-gradient(180deg, #f6f9ff 0%, #d3e2f8 100%)',
   paneBody: 'linear-gradient(180deg, #ffffff 0%, #eef4fd 100%)',
-  taskBar: 'linear-gradient(180deg, #3168d5 0%, #4993ec 8%, #2e69cf 18%, #2358cf 90%, #1941a5 100%)',
   tray: 'linear-gradient(180deg, #1697ec 0%, #0f6fc0 100%)',
 };
 
 export default function Windows({ data, layoutEditor }: Props) {
   const language = useCVStore((state) => state.language);
-  const theme = TEMPLATE_THEMES['windows'];
+  const theme = getTemplateTheme('windows', data.templateAccents?.windows);
   const { personalInfo, sections } = data;
   const layoutState = ensureTemplateLayout('windows', data.layoutOverride, sections);
   const displayName = personalInfo.fullName || t(language, 'fullName');
@@ -56,7 +54,7 @@ export default function Windows({ data, layoutEditor }: Props) {
           gap: '10px',
           height: '30px',
           padding: '0 5px 0 8px',
-          background: XP.titleBar,
+          background: `linear-gradient(180deg, ${theme.accentAlt} 0%, ${theme.accent} 42%, ${theme.accentDark} 88%, ${theme.accentAlt} 100%)`,
           color: '#ffffff',
         }}
       >
@@ -105,7 +103,7 @@ export default function Windows({ data, layoutEditor }: Props) {
               {contactItems.map((item) => (
                 <span key={item.key} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <RetroIcon src={getContactIconSrc('xp', item.icon)} size={16} />
-                  <LinkedText href={item.href} style={{ color: '#0a3d91' }}>
+                  <LinkedText href={item.href} style={{ color: theme.accentDark }}>
                     {item.value}
                   </LinkedText>
                 </span>
@@ -129,14 +127,14 @@ export default function Windows({ data, layoutEditor }: Props) {
         </aside>
 
         <main style={{ padding: '22px 26px 26px', background: '#ffffff' }}>
-          <h1 style={{ margin: 0, fontSize: '28px', fontWeight: 700, lineHeight: 1.08, color: '#0a3d91' }}>
+          <h1 style={{ margin: 0, fontSize: '28px', fontWeight: 700, lineHeight: 1.08, color: theme.accentDark }}>
             {displayName}
           </h1>
           <div
             style={{
               height: '2px',
               margin: '10px 0 16px',
-              background: 'linear-gradient(90deg, #1c74e8, #9dc0ec 55%, transparent)',
+              background: `linear-gradient(90deg, ${theme.accent}, ${theme.accentAlt} 55%, transparent)`,
             }}
           />
           {summary && <p style={{ margin: '0 0 20px', color: theme.muted }}>{summary}</p>}
@@ -150,7 +148,7 @@ export default function Windows({ data, layoutEditor }: Props) {
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
                   <RetroIcon src={getSectionIconSrc('xp', section.type)} size={20} />
-                  <span style={{ color: '#0a3d91', fontSize: '13px', fontWeight: 700 }}>{section.title}</span>
+                  <span style={{ color: theme.accentDark, fontSize: '13px', fontWeight: 700 }}>{section.title}</span>
                   <span style={{ flex: 1, height: '1px', background: 'linear-gradient(90deg, #9dc0ec, transparent)' }} />
                 </div>
                 <SectionBlockBody section={section} theme={theme} />
@@ -167,7 +165,7 @@ export default function Windows({ data, layoutEditor }: Props) {
           justifyContent: 'space-between',
           height: '31px',
           padding: '0 0 0 8px',
-          background: XP.taskBar,
+          background: `linear-gradient(180deg, ${theme.accentAlt} 0%, ${theme.accent} 18%, ${theme.accentDark} 90%, ${theme.accentDark} 100%)`,
           borderTop: '1px solid #4a8ce8',
           color: '#ffffff',
         }}

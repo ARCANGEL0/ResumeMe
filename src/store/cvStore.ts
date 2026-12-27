@@ -65,6 +65,7 @@ function cloneDocument(data: CVData): CVData {
 
 interface CVStore extends CVData {
   templateLayouts: Partial<Record<TemplateId, TemplateLayoutState>>;
+  templateAccents: Partial<Record<TemplateId, string>>;
   // View state
   currentView: View;
   language: UILanguage;
@@ -93,6 +94,7 @@ interface CVStore extends CVData {
 
   // Template
   setTemplate: (templateId: TemplateId) => void;
+  setTemplateAccent: (templateId: TemplateId, color: string | undefined) => void;
   setTemplateLayout: (templateId: TemplateId, layout: TemplateLayoutState) => void;
   setShowEuropassBranding: (show: boolean) => void;
 }
@@ -104,6 +106,7 @@ export const useCVStore = create<CVStore>()(
   sections: defaultSections,
   selectedTemplate: 'north',
   showEuropassBranding: true,
+  templateAccents: {},
   templateLayouts: {},
   currentView: 'landing',
   language: DEFAULT_LANGUAGE,
@@ -117,6 +120,7 @@ export const useCVStore = create<CVStore>()(
       sections: nextDocument.sections,
       selectedTemplate: nextDocument.selectedTemplate,
       showEuropassBranding: nextDocument.showEuropassBranding ?? true,
+      templateAccents: nextDocument.templateAccents ?? {},
       templateLayouts: {},
       currentView: view,
     });
@@ -282,6 +286,13 @@ export const useCVStore = create<CVStore>()(
   },
 
   setTemplate: (templateId) => set({ selectedTemplate: templateId }),
+  setTemplateAccent: (templateId, color) =>
+    set((state) => {
+      const templateAccents = { ...state.templateAccents };
+      if (color) templateAccents[templateId] = color;
+      else delete templateAccents[templateId];
+      return { templateAccents };
+    }),
   setShowEuropassBranding: (show) => set({ showEuropassBranding: show }),
   setTemplateLayout: (templateId, layout) =>
     set((state) => ({

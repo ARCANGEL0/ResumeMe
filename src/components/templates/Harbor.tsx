@@ -3,7 +3,7 @@ import { t } from '../../i18n';
 import { useCVStore } from '../../store/cvStore';
 import type { CVData } from '../../types/cv';
 import ContactIcon from '../../ui/ContactIcon';
-import { TEMPLATE_THEMES } from './templateCatalog';
+import { getTemplateTheme } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
 import { getContactItems, getSummaryTitle } from './templateUtils';
 import { PhotoFrame, SectionColumn, SummaryBlock, type TemplateLayoutEditor } from './templateComponents';
@@ -12,7 +12,7 @@ interface Props { data: CVData; layoutEditor?: TemplateLayoutEditor }
 
 export default function Harbor({ data, layoutEditor }: Props) {
   const language = useCVStore((state) => state.language);
-  const theme = TEMPLATE_THEMES.harbor;
+  const theme = getTemplateTheme('harbor', data.templateAccents?.harbor);
   const { personalInfo, sections } = data;
   const layout = ensureTemplateLayout('harbor', data.layoutOverride, sections);
   const displayName = personalInfo.fullName || t(language, 'fullName');

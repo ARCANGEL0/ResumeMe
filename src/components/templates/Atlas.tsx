@@ -2,7 +2,7 @@ import { type CSSProperties } from 'react';
 import { t } from '../../i18n';
 import { useCVStore } from '../../store/cvStore';
 import type { CVData } from '../../types/cv';
-import { TEMPLATE_THEMES } from './templateCatalog';
+import { getTemplateTheme } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
 import { getContactItems, getSummaryTitle } from './templateUtils';
 import { ContactPanel, PhotoFrame, SectionPanels, SummaryBlock, type TemplateLayoutEditor } from './templateComponents';
@@ -11,7 +11,7 @@ interface Props { data: CVData; layoutEditor?: TemplateLayoutEditor }
 
 export default function Atlas({ data, layoutEditor }: Props) {
   const language = useCVStore((state) => state.language);
-  const theme = TEMPLATE_THEMES.atlas;
+  const theme = getTemplateTheme('atlas', data.templateAccents?.atlas);
   const { personalInfo, sections } = data;
   const layout = ensureTemplateLayout('atlas', data.layoutOverride, sections);
   const displayName = personalInfo.fullName || t(language, 'fullName');

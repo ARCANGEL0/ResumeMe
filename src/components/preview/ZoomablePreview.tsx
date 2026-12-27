@@ -1,4 +1,18 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { t } from '../../i18n';
+import { useCVStore } from '../../store/cvStore';
+import { getTemplateTheme } from '../templates/templateCatalog';
+import { useShallow } from 'zustand/react/shallow';
+
+const ACCENT_PRESETS = [
+  { name: 'Ocean', color: '#176b78' },
+  { name: 'Violet', color: '#7353c6' },
+  { name: 'Rose', color: '#bd4c70' },
+  { name: 'Terracotta', color: '#ad573d' },
+  { name: 'Forest', color: '#36704f' },
+  { name: 'Blue', color: '#3569b0' },
+  { name: 'Amber', color: '#bd861f' },
+];
 
 const MIN_ZOOM = 0.5;
 const MAX_ZOOM = 3.0;
@@ -72,6 +86,16 @@ function getBaseScaleForViewport(width: number) {
 }
 
 export default function ZoomablePreview({ children, className }: ZoomablePreviewProps) {
+  const { language, selectedTemplate, templateAccents, setTemplateAccent } = useCVStore(useShallow((state) => ({
+    language: state.language,
+    selectedTemplate: state.selectedTemplate,
+    templateAccents: state.templateAccents,
+    setTemplateAccent: state.setTemplateAccent,
+  })));
+  const [colorPickerOpen, setColorPickerOpen] = useState(false);
+  const currentAccent = templateAccents[selectedTemplate];
+  const activeAccent = currentAccent ?? getTemplateTheme(selectedTemplate).accent;
+  const colorControlRef = useRef<HTMLDivElement | null>(null);
   const [zoom, setZoom] = useState(1);
   const [panX, setPanX] = useState(0);
   const [panY, setPanY] = useState(0);
@@ -473,6 +497,26 @@ export default function ZoomablePreview({ children, className }: ZoomablePreview
     };
   }, [getViewportPoint]);
 
+  useEffect(() => {
+    setColorPickerOpen(false);
+  }, [selectedTemplate]);
+
+  useEffect(() => {
+    if (!colorPickerOpen) return;
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!colorControlRef.current?.contains(event.target as Node)) setColorPickerOpen(false);
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setColorPickerOpen(false);
+    };
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [colorPickerOpen]);
+
   const scale = baseScale * zoom;
 
   return (
@@ -521,6 +565,66 @@ export default function ZoomablePreview({ children, className }: ZoomablePreview
         <button type="button" onClick={zoomIn} aria-label="Zoom in">
           +
         </button>
+        <div className="preview-color-control" ref={colorControlRef}>
+          <button
+            type="button"
+            className="preview-color-trigger"
+            onClick={() => selectedTemplate !== 'europass' && setColorPickerOpen((open) => !open)}
+            aria-label={t(language, 'templateColor')}
+            aria-expanded={colorPickerOpen && selectedTemplate !== 'europass'}
+            aria-haspopup="dialog"
+            disabled={selectedTemplate === 'europass'}
+            title={selectedTemplate === 'europass' ? t(language, 'templateColorUnavailable') : t(language, 'templateColor')}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="preview-color-trigger__icon">
+              <path d="M12 3.2a8.8 8.8 0 1 0 0 17.6h1.1a2 2 0 0 0 1.4-3.4 1.3 1.3 0 0 1 .9-2.2h1.2A3.4 3.4 0 0 0 20 11.8C20 7 16.4 3.2 12 3.2Z" />
+              <circle cx="7.8" cy="10" r="1" />
+              <circle cx="11" cy="7.4" r="1" />
+              <circle cx="15" cy="8.5" r="1" />
+              <circle cx="7.6" cy="14" r="1" />
+            </svg>
+            <span className="preview-color-trigger__dot" style={{ backgroundColor: activeAccent }} />
+          </button>
+          {colorPickerOpen && selectedTemplate !== 'europass' && (
+            <div className="preview-color-popover" role="dialog" aria-label={t(language, 'templateColor')}>
+              <div className="preview-color-popover__heading">{t(language, 'templateColor')}</div>
+              <div className="preview-color-swatches" role="group" aria-label={t(language, 'colorPresets')}>
+                {ACCENT_PRESETS.map((preset) => (
+                  <button
+                    key={preset.color}
+                    type="button"
+                    className={`preview-color-swatch ${activeAccent === preset.color ? 'is-selected' : ''}`}
+                    style={{ '--swatch-color': preset.color } as CSSProperties}
+                    onClick={() => setTemplateAccent(selectedTemplate, preset.color)}
+                    aria-label={`${preset.name} ${t(language, 'color')}`}
+                    aria-pressed={activeAccent === preset.color}
+                    title={preset.name}
+                  />
+                ))}
+                <label
+                  className={`preview-color-custom-orb ${currentAccent && !ACCENT_PRESETS.some((preset) => preset.color === currentAccent) ? 'is-selected' : ''}`}
+                  aria-label={t(language, 'customColor')}
+                  title={t(language, 'customColor')}
+                >
+                  <input
+                    type="color"
+                    value={activeAccent}
+                    onChange={(event) => setTemplateAccent(selectedTemplate, event.target.value)}
+                    aria-label={t(language, 'customColor')}
+                  />
+                </label>
+              </div>
+              <button
+                type="button"
+                className="preview-color-reset"
+                onClick={() => setTemplateAccent(selectedTemplate, undefined)}
+                disabled={!currentAccent}
+              >
+                {t(language, 'resetColor')}
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

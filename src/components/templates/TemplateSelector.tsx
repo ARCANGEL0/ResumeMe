@@ -198,8 +198,8 @@ function TemplatePreview({
   onDragStart: (regionKey: string, sectionId: string) => void;
   onDropSection: (sourceRegion: string, targetRegion: string, sectionId: string, targetIndex: number) => void;
 }) {
-  const { language, personalInfo, sections, selectedTemplate, showEuropassBranding } = useCVStore();
-  const cvData = { personalInfo, sections, selectedTemplate, layoutOverride, showEuropassBranding };
+  const { language, personalInfo, sections, selectedTemplate, showEuropassBranding, templateAccents } = useCVStore();
+  const cvData = { personalInfo, sections, selectedTemplate, layoutOverride, showEuropassBranding, templateAccents };
   const regionLabels = Object.fromEntries(
     getTemplateLayoutPreset(selectedTemplate).regions.map((region) => [region.key, getLocalizedRegionLabel(language, region.label)]),
   );

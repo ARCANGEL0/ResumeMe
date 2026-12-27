@@ -120,6 +120,7 @@ export interface CVData {
   selectedTemplate: TemplateId;
   layoutOverride?: TemplateLayoutState;
   showEuropassBranding?: boolean;
+  templateAccents?: Partial<Record<TemplateId, string>>;
 }
 
 export type TemplateLayoutState = Partial<Record<string, string[]>>;

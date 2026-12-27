@@ -2,7 +2,7 @@ import { type CSSProperties, type ReactNode } from 'react';
 import { t } from '../../i18n';
 import { useCVStore } from '../../store/cvStore';
 import type { CVData } from '../../types/cv';
-import { TEMPLATE_THEMES } from './templateCatalog';
+import { getTemplateTheme } from './templateCatalog';
 import { ensureTemplateLayout, getSectionsForRegion } from './templateLayout';
 import { getContactItems, getContactTitle } from './templateUtils';
 import { CustomSectionRegion, LinkedText, SectionBlockBody, type TemplateLayoutEditor } from './templateComponents';
@@ -14,13 +14,12 @@ interface Props {
 }
 
 const FACE = '#c0c0c0';
-const NAVY = '#000080';
 const RAISED = 'inset -1px -1px 0 #000000, inset 1px 1px 0 #ffffff, inset -2px -2px 0 #808080, inset 2px 2px 0 #dfdfdf';
 const SUNKEN = 'inset -1px -1px 0 #ffffff, inset 1px 1px 0 #808080, inset -2px -2px 0 #dfdfdf, inset 2px 2px 0 #000000';
 
 export default function Retro95({ data, layoutEditor }: Props) {
   const language = useCVStore((state) => state.language);
-  const theme = TEMPLATE_THEMES['retro95'];
+  const theme = getTemplateTheme('retro95', data.templateAccents?.retro95);
   const { personalInfo, sections } = data;
   const layoutState = ensureTemplateLayout('retro95', data.layoutOverride, sections);
   const displayName = personalInfo.fullName || t(language, 'fullName');
@@ -52,7 +51,7 @@ export default function Retro95({ data, layoutEditor }: Props) {
             justifyContent: 'space-between',
             gap: '10px',
             padding: '3px 3px 3px 5px',
-            background: `linear-gradient(90deg, ${NAVY} 0%, #1084d0 100%)`,
+            background: `linear-gradient(90deg, ${theme.accentDark} 0%, ${theme.accentAlt} 100%)`,
             color: '#ffffff',
           }}
         >
@@ -115,12 +114,12 @@ export default function Retro95({ data, layoutEditor }: Props) {
               </div>
             )}
 
-            <W95Group icon={W95_ICONS.address} title={getContactTitle(personalInfo, language)}>
+            <W95Group icon={W95_ICONS.address} title={getContactTitle(personalInfo, language)} accent={theme.accentDark} accentAlt={theme.accentAlt}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                 {contactItems.map((item) => (
                   <span key={item.key} style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
                     <RetroIcon src={getContactIconSrc('w95', item.icon)} size={16} />
-                    <LinkedText href={item.href} style={{ color: NAVY }}>
+                    <LinkedText href={item.href} style={{ color: theme.accentDark }}>
                       {item.value}
                     </LinkedText>
                   </span>
@@ -134,7 +133,7 @@ export default function Retro95({ data, layoutEditor }: Props) {
               layoutEditor={layoutEditor}
               gap="6px"
               renderSection={(section) => (
-                <W95Group icon={getSectionIconSrc('w95', section.type)} title={section.title}>
+                <W95Group icon={getSectionIconSrc('w95', section.type)} title={section.title} accent={theme.accentDark} accentAlt={theme.accentAlt}>
                   <SectionBlockBody section={section} theme={theme} />
                 </W95Group>
               )}
@@ -143,7 +142,7 @@ export default function Retro95({ data, layoutEditor }: Props) {
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
             <div style={{ padding: '14px 16px', background: '#ffffff', boxShadow: SUNKEN }}>
-              <h1 style={{ margin: 0, fontSize: '26px', fontWeight: 700, lineHeight: 1.1, color: NAVY }}>
+              <h1 style={{ margin: 0, fontSize: '26px', fontWeight: 700, lineHeight: 1.1, color: theme.accentDark }}>
                 {displayName}
               </h1>
               <div style={{ height: '2px', margin: '10px 0', background: '#808080', boxShadow: '0 1px 0 #ffffff' }} />
@@ -156,7 +155,7 @@ export default function Retro95({ data, layoutEditor }: Props) {
               layoutEditor={layoutEditor}
               gap="6px"
               renderSection={(section) => (
-                <W95Group icon={getSectionIconSrc('w95', section.type)} title={section.title} light>
+                <W95Group icon={getSectionIconSrc('w95', section.type)} title={section.title} light accent={theme.accentDark} accentAlt={theme.accentAlt}>
                   <SectionBlockBody section={section} theme={theme} />
                 </W95Group>
               )}
@@ -192,11 +191,15 @@ function W95Group({
   children,
   icon,
   light = false,
+  accent,
+  accentAlt,
   title,
 }: {
   children: ReactNode;
   icon: string;
   light?: boolean;
+  accent: string;
+  accentAlt: string;
   title: string;
 }) {
   return (
@@ -207,7 +210,7 @@ function W95Group({
           alignItems: 'center',
           gap: '6px',
           padding: '2px 5px',
-          background: `linear-gradient(90deg, ${NAVY}, #1084d0)`,
+          background: `linear-gradient(90deg, ${accent}, ${accentAlt})`,
           color: '#ffffff',
           fontSize: '11px',
           fontWeight: 700,
